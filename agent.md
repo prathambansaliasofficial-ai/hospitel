@@ -8,8 +8,8 @@
 
 | Field | Value |
 |---|---|
-| Session counter | 3 (next session S004) |
-| Last check-in | 2026-11-29 18:02 IST |
+| Session counter | 4 (next session S005) |
+| Last check-in | 2026-11-29 18:08 IST |
 | Last check-out | 2026-11-29 18:04 IST |
 | Work branch | `ai/work` (never commit to `main`) |
 | Open review comments | 1 |
@@ -480,6 +480,9 @@ Reviewer: inspect package-lock generation and actual clean-install/build/test ou
 Follow-up cards created: none beyond RC-2-1.
 Environment notes: Node v22.16.0 and npm 10.9.2 present. GitHub DNS resolution failed. npm cache is empty. No npm dependencies are installed.
 S002 | check-out 2026-11-29 17:36 IST | task T-011 BLOCKED | open comments 1 | READY cards 9
+
+S004 | check-in 2026-11-29 18:08 IST | agent: GPT-6 via GitHub connector | branch ai/work @ 4e63733
+Owner note: Leave tasks that cannot be completed or are blocked as BLOCKED with the reason documented, then proceed to the next task where feasible. For this session, proceed with T-002 despite T-001's PARTIAL runtime-verification status because its scaffold files are present; do not claim T-001 is complete.
 
 S003 | check-in 2026-11-29 18:02 IST | agent: GPT-6 via GitHub connector | branch ai/work @ d37df60
 Step 2: RC-2-1 attempted; BLOCKED. Re-ran lockfile generation in a temporary directory with the exact package manifest; it timed out after 60 seconds. Offline npm ci returned EUSAGE because the lockfile is absent. No lockfile was created; no source changes made.
