@@ -342,23 +342,6 @@ Out of scope: fixing findings.
 
 ## 6. Open Review Comments
 
-### RC-3-1 | FIXED | Low | raised 2026-11-29 18:04 IST by S003 | about S002, task T-011
-File: agent.md (S002 Work Log, Commits subsection, lines 443-445 @ d37df6021de11e0e66b1ea9e5eca03fec627a125)
-Problem: The S002 Work Log lists only three commits:
-```
-eb95925d650d1ee73b65278af9c0e24863c30a33 [S002] check-in
-1adcbd24044eeee2843a176acda6e1745de2e979 [S002][T-011] start lockfile verification
-47b72633f2e395a7f7139700e854ddf7ced77475 [S002] record blocked check-out and review (previous session log update)
-```
-But the same session also made commits 428e3e3600102f324d44b6396ecafb70c18c4182 ([S002] check-in, duplicate state/check-in write), 405f97fdcecbb2c2152044073ff4eb33052e360e ([S002] finalize review and session log), and d37df6021de11e0e66b1ea9e5eca03fec627a125 ([S002] refresh check-out state). All modify agent.md and are part of S002's session bookkeeping.
-Why it matters: The Work Log is intended to let a later reviewer reconstruct every change from the listed SHAs. The current list omits the final review/check-out commits and a second check-in write.
-Exact fix:
-1. Add the three omitted SHAs and their exact commit messages to the S002 Work Log's Commits subsection.
-2. Keep the entries in chronological order and do not change the recorded task outcome.
-Verify: Fetch the three SHAs from GitHub and confirm each modifies only agent.md; then read back the S002 Commits subsection and confirm all six S002 commits are listed.
-Do not touch: application source, task cards, RC-2-1 status, or any other session's log.
-Status log: FIXED | S004 | 2026-11-29 18:09 IST | 9383f20917a9160e58b09d3de36783c701642db3 | fetched all three omitted commits; each diff modifies only agent.md; S002 ledger now lists all six commits in chronological sequence and uses exact messages.
-
 ### RC-5-1 | FIXED | Low | raised 2026-11-29 21:56 IST by S005 | about S004, task T-002
 File: agent.md (S004 Work Log, Commits subsection, lines 555-566 @ 297a6a9f0ff98d14f58ea598463e416af2735d7e)
 Problem: The S004 Work Log omitted commit c8ee8d66502cac1313e79fdd59d0e210a8bd78d4 ([S004] mark RC-3-1 fixed), which was made after the recorded check-out and changed only agent.md.
@@ -407,60 +390,6 @@ Do not touch: application source, task cards, other session logs, or main.
 Status log: FIXED | S007 | 2026-11-29 22:10 IST | a718d9d0653eafa68796f81effab029e51ea08d1 | fetched commit 98df63fb361fc114f192df9b2738492c3263a0bb; exact SHA and message now recorded under S006 Work Log Commits.
 
 ## 7. Session Log
-
-S004 | check-in 2026-11-29 18:08 IST | agent: GPT-6 via GitHub connector | branch ai/work @ d72e437
-
-S004 | Step 2 | 2026-11-29 18:09 IST | RC-3-1 FIXED in 9383f20917a9160e58b09d3de36783c701642db3; RC-2-1 remains BLOCKED and is skipped per Owner instruction (no network-enabled lockfile generation available here).
-
-#### Review by S004 of S003 (2026-11-29 18:09 IST)
-Reviewed: task T-011, commits 14dae40a9523ed186bc13e8f131f793aa8825f4d, 3a12295f96b45d98fb430d7e1f0bf7a53bc1bf2b, 0a9f98d30d0a408b896dbb943e7f545967aa9994
-Verdict: APPROVED WITH COMMENTS
-Verified (check -> command -> result):
-  1. Scope -> fetched diffs for all three S003-listed commits -> each modifies only agent.md; no application files or lockfile changed.
-  2. Blocker status -> inspected 3a12295 -> RC-2-1 is explicitly BLOCKED, not falsely marked fixed; T-011 is recorded BLOCKED in the task queue and S003 checkout.
-  3. Check-out record -> inspected 0a9f98d -> S003 state records checkout at 18:04 IST, one open comment, and nine READY cards; these match the S003 Work Log and queue state.
-  4. Runtime verification -> fetched package-lock.json from ai/work -> GitHub API 404. npm ci/build/Vitest cannot be truthfully marked passing; S003 records build and Vitest as NOT RUN. Per Owner instruction, do not repeat blocked registry work; carry blocker forward.
-  5. Prior-session log -> S003 Work Log lists the same three S003 commits reviewed here; no discrepancy found in their diffs or recorded outcomes.
-Comments raised: none. RC-2-1 remains BLOCKED.
-
-S004 | Slot 1 complete | 2026-11-29 18:09 IST | fixed 1 | disputed 0 | blocked 1 | raised 0 | verdict APPROVED WITH COMMENTS.
-
-### S004 Work Log | task T-002 | 2026-11-29 18:08 to 18:10 IST
-Task: Create the simulated data set. Status after: PARTIAL.
-Owner note: "leave the task that you are not able to do, or blocked, but properly mention it in doc, and do the next task". T-011 was left BLOCKED and skipped. Owner explicitly authorized proceeding with T-002 while T-001 remains PARTIAL because the scaffold source files are present.
-What I did: Fixed RC-3-1 by adding the three omitted agent.md-only commits to the S002 ledger. Reviewed the three commits listed in S003's Work Log; each changes only agent.md, and the lockfile remains absent. Created a fictional dataset containing one demo patient, three sample hospitals, six sample doctors, ten records across two hospitals, ten generic-medicine entries, six appointment slots, three sample suppliers and two sample delivery partners. Added TypeScript interfaces and Vitest tests for simulated flags and required sample coverage. All entities are marked simulated; medicine prices are explicitly illustrative and all brand names are placeholders.
-Files changed:
-  | agent.md | S004 check-in, RC-3-1 resolution, S003 review, T-002 status and work log | session audit trail |
-  | src/data/demo.json | fictional patient, hospital, doctor, record, medicine, slot, supplier and partner data | sample data for workflows |
-  | src/data/types.ts | TypeScript interfaces and unions for the dataset | shared data contracts |
-  | src/data/data.test.ts | tests for simulated flags and sample counts | prevent accidental unsimulated data |
-Commits:
-  d72e4376484eb934519010aa903ba83cd8993db8 [S004] check-in
-  9383f20917a9160e58b09d3de36783c701642db3 [S004][RC-3-1] fix: complete S002 commit ledger
-  635a74c84d04a10132f00c7b480832651819e368 [S004] slot 1 complete
-  2332bf243e7d034bc06e94856d555b9e1f63d06f [S004][T-002] start simulated data task
-  6dd4335580917ee2e5c930b47d9b6b040adefa1a [S004][T-002] add fictional healthcare sample data
-  df022441d490a584534d0966e3edfc148b612f9d [S004][T-002] define sample data types
-  9d7ed2d14bab4d9bfe037efdc3203ea07e4073ef [S004][T-002] test simulated data invariants
-  5b8e40ff532626c29aead56242e523bc4af77189 [S004][T-002] align release type values with task schema
-  1b6386e0b0e21bb189d4c7c158b1d1878e444606 [S004][T-002] compact fictional data fixture
-  88b5f5e990921df4d5bdcd06cbb8393508887ee6 [S004][T-002] define compact sample data types
-  dca31fdd5d279c8e7a9e95c68adf7d59b7830a77 [S004][T-002] assert simulated data invariants
-  297a6a9f0ff98d14f58ea598463e416af2735d7e [S004] record T-002 result and check out
-How to verify:
-  1. Read src/data/demo.json; parse JSON and validate collection counts and simulated flags.
-  2. Run npx tsc --noEmit && npx vitest run in a dependency-installed checkout.
-Actual result (pasted):
-  GitHub read-back + JavaScript validation: all passed — valid JSON; patient ID DEMO-0001; 3 hospitals; 6 doctors; 10 records; records belong to exactly 2 hospitals; 10 medicines; every top-level entity has simulated=true; all medicine release_type values are immediate or extended; required medicine fields are present.
-  npx tsc --noEmit: NOT RUN — no local repository checkout/dependencies available in this environment.
-  npx vitest run: NOT RUN — no local repository checkout/dependencies available in this environment.
-  Build: NOT RUN (not part of T-002 verification; T-001/T-011 remains outstanding).
-Decisions and assumptions: Used explicitly fictional Demo/Sample identities and DEMO-prefixed IDs. All prices are labelled illustrative, not real market prices. Brand labels are placeholders only. The third hospital is available for future appointment demonstrations; the ten medical records are spread across exactly two hospitals as required. The dataset is not yet wired into the UI because that belongs to later workflow tasks.
-Not done / known gaps: T-002 remains PARTIAL until TypeScript and Vitest verification can actually run. T-001 remains PARTIAL and T-011 remains BLOCKED because a generated package-lock.json and clean install/build/test evidence are missing. No real patient, hospital, doctor, supplier or partner data was used.
-Reviewer: inspect src/data/demo.json, then src/data/types.ts and src/data/data.test.ts; run the two task verification commands when dependencies are available.
-Follow-up cards created: none; runtime verification is covered by the existing lockfile/environment blocker.
-Environment notes: GitHub connector can read/write ai/work, but this session has no local repository checkout or installed node dependencies. The earlier npm registry timeout remains the reason T-011 was skipped per Owner instruction.
-S004 | check-out 2026-11-29 18:10 IST | task T-002 PARTIAL | open comments 1 | READY cards 8
 
 S005 | check-in 2026-11-29 21:56 IST | agent: GPT-6 via GitHub connector | branch ai/work @ c8ee8d6
 
@@ -565,6 +494,35 @@ Verified (check -> command -> result):
 Comments raised: RC-7-1 (Low), fixed in this session. RC-2-1 remains BLOCKED as an environment blocker.
 S007 | Slot 1 complete | 2026-11-29 22:10 IST | fixed 1 | disputed 0 | blocked 1 | raised 1 | verdict APPROVED WITH COMMENTS.
 
+S007 | Slot 2 | 2026-11-29 22:10 IST | No eligible READY task; no task started.
+Reason: The highest-priority READY task is T-003, which depends on T-002; T-002 remains PARTIAL pending TypeScript and Vitest verification. T-005/T-006/T-007 also depend on T-002; T-009 depends on T-001; T-004/T-008/T-010 depend on unfinished workflow prerequisites. T-001 and T-002 are PARTIAL; T-011 and RC-2-1 remain BLOCKED. No dependency exception was explicitly granted. Skipped blocked/ineligible work and did not retry npm registry.
+Queue refill: not required; 8 cards remain READY, but 0 are eligible.
+No application files changed in S007.
+
+### S007 Work Log | no eligible task | 2026-11-29 22:08 to 22:10 IST
+Task: No eligible task could be started under Section 2, Step 5. Status: no task started.
+What I did: Checked in on ai/work; reviewed all S006 commits; raised and fixed RC-7-1 by recording S006's omitted post-checkout commit; verified all six S005 commits and all seven S006 commits are agent.md-only; parsed the simulated dataset and checked collection counts and flags. Archived S004 to retain only S005-S007 in full. Left RC-2-1 BLOCKED per Owner instruction; did not retry npm registry and did not bypass dependencies.
+Commits:
+  f25c85426e91085ff0cc60e2f43e6b270e7368b8 [S007] check-in
+  4103f4f6bf0a1720e8101eb9b6509ae3b250858a [S007][RC-7-1] review: S006 post-checkout ledger omission
+  a718d9d0653eafa68796f81effab029e51ea08d1 [S007][RC-7-1] fix: record S006 post-checkout commit
+  fe73ca80859ee9989717efd8ecef0bf43a5945eb [S007][RC-7-1] close ledger review comment
+  a190d3995d75c4d8a5c7cfd531500a0dbc966f2f [S007] slot 1 complete: review S006
+How to verify:
+  1. Fetch the six S005 commits listed in S005 Work Log and confirm each changes only agent.md.
+  2. Fetch the seven S006 commits listed in S006 Work Log and confirm each changes only agent.md.
+  3. Parse src/data/demo.json; confirm patient DEMO-0001, expected collection counts, records in exactly two hospitals, and simulated=true on the patient and every entity collection.
+  4. Read T-001 through T-011 and confirm no READY card has completed dependencies.
+Actual result:
+  S005 commit scope: 6/6 commits modify only agent.md.
+  S006 commit scope: 7/7 commits modify only agent.md; the final post-checkout commit is now included.
+  Dataset: valid JSON; 3 hospitals, 6 doctors, 10 records across 2 hospitals, 10 medicines, 6 appointment slots, 3 suppliers and 2 delivery partners; patient and all seven entity collections carry simulated=true.
+  TypeScript/Vitest/build: NOT RUN (no local checkout/dependency environment); no runtime success claimed.
+  Task started: none; zero READY cards have completed prerequisites.
+Not done / blockers: T-001 PARTIAL; T-002 PARTIAL; T-011 BLOCKED; RC-2-1 BLOCKED. Eight READY cards remain dependency-gated.
+Next session: Resume T-002 only when a checkout/dependency environment allows TypeScript/Vitest verification, or after the Owner explicitly waives that prerequisite. Then take T-003. Do not claim runtime tests pass without running them.
+S007 | check-out 2026-11-29 22:10 IST | no task started | open comments 1 | READY cards 8
+
 
 ## 8. Closed history (one line per old session or closed comment)
 
@@ -573,6 +531,8 @@ S002 | 2026-11-29 | T-011 BLOCKED | lockfile/npm registry unavailable; raised RC
 S003 | 2026-11-29 | T-011 BLOCKED | reviewed S002 (APPROVED WITH COMMENTS); npm registry/lockfile unavailable; raised RC-3-1, later fixed in S004 | commits 14dae40..0a9f98d
 
 
+S004 | 2026-11-29 | T-002 PARTIAL | created fictional sample data and tests; TypeScript/Vitest NOT RUN | reviewed S005, APPROVED WITH COMMENTS | commits d72e437..c8ee8d6
+RC-3-1 | FIXED S004 | Low | about S002 | S002 commit ledger corrected; all six SHAs and agent.md-only diffs verified | fix 9383f209
 ## 9. Needs Owner (do not guess these)
 
 - **Who is this prototype for?** (a government pitch, a hackathon, investors, or something else). This decides the polish level and whether we add a business or policy section.
