@@ -505,6 +505,8 @@ What I did: Checked in on ai/work; resolved RC-5-1 by recording S004's post-chec
 Commits:
   3f80f2b4ce03a21ba4320aba1ac73b2ff8be1151 [S005] check-in
   8745e7d40a5fbc4f8aba1fad844ebe2ac86fac8e [S005][RC-5-1] fix: record S004 post-checkout commit
+  094bf40876778077176cb2e58c22ba404d42142a [S005] slot 1 complete and document dependency gate
+  188fd5a50afe3e52e2eb468b00fc3d9fed1dd213 [S005] retain latest three sessions and correct log order
 How to verify:
   1. Read S004 Work Log Commits subsection; it now includes c8ee8d66502cac1313e79fdd59d0e210a8bd78d4.
   2. Read src/data/demo.json and confirm the structural checks listed in the review above.
