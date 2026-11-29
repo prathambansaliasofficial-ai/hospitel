@@ -12,7 +12,7 @@
 | Last check-in | 2026-11-29 22:16 IST |
 | Last check-out | 2026-11-29 22:10 IST |
 | Work branch | `ai/work` (never commit to `main`) |
-| Open review comments | 2 |
+| Open review comments | 1 |
 | Last verdict | APPROVED WITH COMMENTS (S006 review; RC-7-1 fixed; RC-2-1 remains blocked) |
 
 ## 1. Ground rules (read every session, they are short)
@@ -376,7 +376,7 @@ Exact fix:
 2. Do not alter the historical checkout time or the commit itself.
 Verify: Fetch 577adb85752319eafb69d6748c864a36bc05e8ec and confirm its exact message and agent.md-only diff; fetch agent.md and confirm the SHA/message appears in the S007 Work Log Commits list.
 Do not touch: application source, task cards, other session logs, or main.
-Status log: OPEN
+Status log: FIXED | S008 | 2026-11-29 22:17 IST | 246801629abda8f49699ce494c3af37962344f66 | fetched commit 577adb85752319eafb69d6748c864a36bc05e8ec; exact SHA and message now recorded under S007 Work Log Commits.
 
 ### RC-2-1 | BLOCKED | High | raised 2026-11-29 17:36 IST by S002 | about S001, task T-001
 File: package.json (root dependency manifest, lines 1-31 @ 96fca709ef1181420222fc2bb386b5de96f4b69c)
