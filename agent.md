@@ -187,7 +187,7 @@ Done when: the app builds, the test passes, the banner shows on every route.
 Verify: `npm ci && npm run build && npx vitest run`; paste the last 15 lines of each.
 Out of scope: any workflow logic, any data.
 
-### T-011 | READY | P1 | size S | deps: none
+### T-011 | IN PROGRESS | P1 | size S | deps: none | started S002 2026-11-29 17:34 IST
 **Complete T-001 lockfile and runtime verification**
 Goal: Make the scaffold reproducible and establish that the T-001 acceptance checks pass (serves DoD-1 and DoD-6).
 Context (read only these): `package.json`, `vite.config.ts`, `tsconfig.json`, `src/App.tsx`, `src/App.test.tsx`, `src/components/SimBanner.tsx`.
