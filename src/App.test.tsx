@@ -8,12 +8,12 @@ describe('Hospitel safety banner and navigation', () => {
     window.location.hash = '#/';
   });
 
-  it('shows the simulated-data banner on the home page and a workflow page', () => {
+  it('shows the simulated-data banner on the home page and a workflow page', async () => {
     render(<App />);
     expect(screen.getByRole('status')).toHaveTextContent(bannerText);
 
     fireEvent.click(screen.getByRole('link', { name: /medical records/i }));
-    expect(screen.getByRole('heading', { name: 'Medical records' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Medical records' })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent(bannerText);
   });
 });
