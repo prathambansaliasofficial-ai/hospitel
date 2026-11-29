@@ -202,7 +202,7 @@ Done when: the lockfile is committed and all three verification commands pass.
 Verify: `npm ci && npm run build && npx vitest run`; paste the actual output.
 Out of scope: workflow implementation, UI redesign, data creation, or changes to application source.
 
-### T-002 | READY | P1 | size S | deps: T-001
+### T-002 | IN PROGRESS | P1 | size S | deps: T-001 | started S004 2026-11-29 18:10 IST (Owner explicitly authorized proceeding while T-001 runtime verification remains PARTIAL; scaffold source files are present)
 **Create the simulated data set**
 Goal: Fictional data for all workflows (serves DoD-2).
 Context (read only these): the workflow list in the project card; `src/` from T-001.
