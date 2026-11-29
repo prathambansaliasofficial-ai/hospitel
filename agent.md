@@ -382,7 +382,7 @@ Exact fix:
 2. Keep the session outcome unchanged.
 Verify: Fetch both SHAs; confirm each changes only agent.md. Read back the S005 Commits subsection and confirm all six S005 commits are listed.
 Do not touch: application source, task cards, S005's no-task result, or any other session's log.
-Status log: OPEN
+Status log: FIXED | S006 | 2026-11-29 22:06 IST | pending commit SHA | both omitted commits fetched; exact messages and agent.md-only diffs confirmed; both SHAs added to S005 ledger.
 
 ### RC-2-1 | BLOCKED | High | raised 2026-11-29 17:36 IST by S002 | about S001, task T-001
 File: package.json (root dependency manifest, lines 1-31 @ 96fca709ef1181420222fc2bb386b5de96f4b69c)
@@ -525,6 +525,8 @@ Commits:
   8745e7d40a5fbc4f8aba1fad844ebe2ac86fac8e [S005][RC-5-1] fix: record S004 post-checkout commit
   094bf40876778077176cb2e58c22ba404d42142a [S005] slot 1 complete and document dependency gate
   188fd5a50afe3e52e2eb468b00fc3d9fed1dd213 [S005] retain latest three sessions and correct log order
+  d4d79443be9350bfbb4e8b7323a04b208a7ada52 [S005] record session bookkeeping commits
+  bd628bc545c15755f9de354732d9374743650e3a [S005] check-out
 How to verify:
   1. Read S004 Work Log Commits subsection; it now includes c8ee8d66502cac1313e79fdd59d0e210a8bd78d4.
   2. Read src/data/demo.json and confirm the structural checks listed in the review above.
