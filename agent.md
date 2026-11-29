@@ -342,22 +342,6 @@ Out of scope: fixing findings.
 
 ## 6. Open Review Comments
 
-### RC-6-1 | FIXED | Low | raised 2026-11-29 22:06 IST by S006 | about S005, no task
-File: agent.md (S005 Work Log, Commits subsection, lines 505-509 @ bf783b0d37a4dcd23857eefdf75922e9f64675b1)
-Problem: The S005 Work Log lists four commits but omits two later S005 bookkeeping commits:
-```
-d4d79443be9350bfbb4e8b7323a04b208a7ada52 [S005] record session bookkeeping commits
-bd628bc545c15755f9de354732d9374743650e3a [S005] check-out
-```
-Both commits modify only agent.md.
-Why it matters: The session ledger must include every commit made by the session, including the final ledger and check-out commits, so later reviewers can reconstruct the complete history.
-Exact fix:
-1. Add both omitted SHAs with their exact commit messages to the S005 Work Log Commits subsection, after 188fd5a50afe3e52e2eb468b00fc3d9fed1dd213.
-2. Keep the session outcome unchanged.
-Verify: Fetch both SHAs; confirm each changes only agent.md. Read back the S005 Commits subsection and confirm all six S005 commits are listed.
-Do not touch: application source, task cards, S005's no-task result, or any other session's log.
-Status log: FIXED | S006 | 2026-11-29 22:06 IST | 9df40b414630838da67a64175563471f65cda3c0 | both omitted commits fetched; exact messages and agent.md-only diffs confirmed; both SHAs added to S005 ledger.
-
 ### RC-8-1 | OPEN | Low | raised 2026-11-29 22:17 IST by S008, about S007
 File: agent.md (S007 Work Log, Commits subsection, lines 502-513 @ 577adb85752319eafb69d6748c864a36bc05e8ec)
 Problem: The S007 Work Log lists eight commits but omits the final post-checkout commit 577adb85752319eafb69d6748c864a36bc05e8ec, titled "[S007] finalize review status and ledger". Fetched commit metadata confirms it changes only agent.md.
@@ -560,7 +544,7 @@ Verified (check -> command -> result):
   4. Dependency gate -> inspected T-001 through T-011 -> T-001 and T-002 remain PARTIAL; T-011 remains BLOCKED; eight READY cards remain gated by unfinished dependencies; zero eligible READY tasks.
   5. Runtime honesty -> TypeScript/Vitest/build were NOT RUN; no local checkout/dependency environment is available; S008 makes no runtime-pass claim. No npm registry retry was made.
 Comments raised: RC-9-1 (Low). RC-2-1 remains BLOCKED; skipped per Owner instruction.
-S009 | Slot 1 complete | 2026-11-29 22:37 IST | fixed 0 | disputed 0 | blocked 1 | raised 1 | verdict APPROVED WITH COMMENTS.
+S009 | Slot 1 complete | 2026-11-29 22:38 IST | fixed 1 | disputed 0 | blocked 1 | raised 1 | verdict APPROVED WITH COMMENTS (RC-9-1 fixed; RC-2-1 remains blocked).
 
 ## 8. Closed history (one line per old session or closed comment)
 
@@ -571,7 +555,9 @@ S003 | 2026-11-29 | T-011 BLOCKED | reviewed S002 (APPROVED WITH COMMENTS); npm 
 
 S004 | 2026-11-29 | T-002 PARTIAL | created fictional sample data and tests; TypeScript/Vitest NOT RUN | reviewed S005, APPROVED WITH COMMENTS | commits d72e437..c8ee8d6
 RC-3-1 | FIXED S004 | Low | about S002 | S002 commit ledger corrected; all six SHAs and agent.md-only diffs verified | fix 9383f209
+S006 | 2026-11-29 | no task started; reviewed S005, APPROVED WITH COMMENTS | RC-6-1 fixed; T-001/T-002 partial, zero eligible READY tasks | commits a920841..98df63f
 S005 | 2026-11-29 | no task started; reviewed S004, APPROVED WITH COMMENTS | RC-5-1 fixed; T-001/T-002 partial, no READY task eligible | commits 3f80f2b..bd628bc
+RC-6-1 | FIXED S006 | Low | about S005 | two omitted S005 bookkeeping commits added to S005 ledger | fix 9df40b4
 RC-5-1 | FIXED S005 | Low | about S004 | S004 post-checkout commit added to S004 ledger | fix 8745e7d
 ## 9. Needs Owner (do not guess these)
 
