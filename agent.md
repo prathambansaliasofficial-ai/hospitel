@@ -2,8 +2,7 @@
 
 > **This one file is everything an AI session needs. Do not look for other instructions.**
 > The Owner's only command is **`go`**. On `go`, run Section 2, Step 1 to Step 6, with no further context from the Owner.
-> **PARKED (Tier 3).** Do not run `go` here unless the Owner has promoted the project.
-> Parent directive: `PROJECT.md` in the private repo `program-hq`. Tier: 3: Park. Ship deadline: 29 Dec 2026.
+> Parent directive: `PROJECT.md` in the private repo `program-hq`. Tier: 1: Ship (demonstration prototype). Ship deadline: 29 Dec 2026.
 
 ## STATE (update at check-in and check-out)
 
@@ -137,47 +136,193 @@ Environment notes (versions, commands that failed and why):
 
 ## 4. Project card (static: what this repo is and what "done" means)
 
-**Mission.** Default this month: keep the concept intact and clearly labelled. Active work starts only if the Owner promotes the project.
+**Mission.** Build a clickable demonstration prototype of Hospitel (Phase 1 in `docs/CONCEPT.md`): a patient-facing app that shows how records, consent-based sharing, appointments, medication adherence and generic-medicine comparison could work, using **simulated data only**.
 
-**Ground truth (README).** Proposed unified digital healthcare access platform for India; government-led public-welfare infrastructure. **Concept / proposal. Documentation only; no application code.** Long-form concept: `docs/CONCEPT.md`. Four proposed modules: medical records, appointments, medicine reminders and adherence, affordable medicines and delivery. README placeholders: hackathon name, whether a prototype was built, author and contribution.
+**Ground truth.**
+- The Owner confirmed on 29 Nov 2026 that Hospitel is a genuine product (it was parked before; it is now Tier 1).
+- Concept: a unified digital healthcare access platform for India, intended as government-led public-welfare infrastructure, not a private marketplace. Four modules: (1) digital medical records and history, (2) doctor and hospital appointments, (3) medicine reminders and adherence, (4) affordable medicines, generic alternatives and delivery.
+- The repo today holds the README and `docs/CONCEPT.md` (47 KB). **There is no application code yet.** Do not read the whole concept file. The build spec is only its section titled "9. Proposed Hackathon Prototype Scope" (about 2 KB); the six workflows below are a copy of it.
+- The concept itself requires the prototype to label simulated data and to show the difference between a working interface, an actual integration and a proposed future capability. It must not claim to access real patient records, issue prescriptions, verify medicine quality or book real appointments.
 
-**Domain safety.** Nothing here is medical advice. No real patient data may be used or stored. Medicine-substitution safety is an open challenge in the README; never resolve it by assertion.
+**The six workflows (the spec).**
+1. Patient dashboard: sample health identity, medical timeline, prescriptions, reports, discharge summaries.
+2. Cross-hospital access with consent: records from several sample hospitals; a doctor requests access; the patient approves or denies; the doctor sees only what was approved; every access is logged.
+3. Appointment booking: search sample hospitals and doctors, see slots, book, see confirmation and a reminder.
+4. Medication adherence: add medicines, set dose schedules, trigger reminders, record taken / skipped / missed, show history.
+5. Generic medicine comparison: pick a medicine, show its active ingredient and characteristics, show eligible illustrative alternatives, compare prices and savings, show availability at sample suppliers.
+6. Medicine delivery simulation: pick a medicine and a sample fulfilment partner, show simulated order tracking.
+
+**Default stack (the Owner may change it, see Section 9).** Vite, React, TypeScript, Tailwind CSS, Vitest. All data in `src/data/*.json`. State in memory. No backend, no accounts, no network calls, no analytics.
+
+**Domain safety (hard rules).** Nothing here is medical advice. No real patient data, ever: every person, hospital, doctor, supplier and ID is invented and clearly fictional. Generic comparison is informational and strict, and never changes a prescription. No AI features (concept Challenge 13: not without clinical validation).
 
 **Definition of done (29 Dec 2026).**
-- DoD-1 While parked: README accurate and labelled as concept.
-- DoD-2 If promoted: a clickable prototype of one or two workflows with synthetic data only (scope to be proposed to the Owner first).
+- DoD-1 `npm run dev` shows a clickable prototype of workflows 1 to 5; workflow 6 is a stretch goal.
+- DoD-2 Every screen shows the "SIMULATED DATA / NOT MEDICAL ADVICE" banner, and every record in `src/data/` has `"simulated": true`.
+- DoD-3 Generic comparison offers an alternative **only** if active ingredient, strength, dosage form, route and release type all match, and it always shows the not-medical-advice note.
+- DoD-4 In the consent flow a doctor sees only approved records, and every access request and decision is logged.
+- DoD-5 README has a table saying, for each workflow, whether it is a working interface, simulated, not integrated, or a future capability.
+- DoD-6 `npm run build` and the tests pass, and a search finds no network calls and no real personal data.
 
-**Out of scope.** Real patient data, clinical or prescribing logic, any claim of government endorsement.
+**Out of scope.** ABDM, hospital, pharmacy or India Post integrations; real identity or login; AI features; payments; real notifications; a backend; mobile app packaging.
 
 ## 5. Task Queue
 
 Statuses: `READY`, `IN PROGRESS`, `PARTIAL`, `DONE`, `BLOCKED`, `NEEDS-INFO`, `PROPOSED`. Card layout is fixed. Seed cards were written from the README; see rule 8.
 
-### T-001 | READY | P3 | size S | deps: none
-**Check every README link**
-Goal: DoD-1.
+### T-001 | READY | P1 | size S | deps: none
+**Scaffold the app and the simulated-data banner**
+Goal: A runnable app skeleton with the safety banner on every page (serves DoD-1, DoD-2, DoD-6).
+Context (read only these): `README.md`; the default stack in the project card.
+Files you may touch: `package.json`, Vite and Tailwind config files, `index.html`, `src/main.tsx`, `src/App.tsx`, `src/components/SimBanner.tsx`, `src/App.test.tsx`, `.gitignore`, `README.md` (add a 'Run the prototype' section). Generated scaffold files do not count toward the size limit
+Files you must not touch: `docs/`
+Steps:
+1. Scaffold a Vite React TypeScript project in the repo root
+2. Add Tailwind CSS and Vitest with Testing Library
+3. Create `SimBanner` showing `SIMULATED DATA - NOT REAL PATIENT RECORDS - NOT MEDICAL ADVICE` and render it above all routes
+4. Add six empty routes, one per workflow, with a home page listing them
+5. Write one test that renders the app and asserts the banner text on the home page and on one workflow route
+6. Add 'Run the prototype' (install, dev, build, test commands) to the README
+Done when: the app builds, the test passes, the banner shows on every route.
+Verify: `npm ci && npm run build && npx vitest run`; paste the last 15 lines of each.
+Out of scope: any workflow logic, any data.
+
+### T-002 | READY | P1 | size S | deps: T-001
+**Create the simulated data set**
+Goal: Fictional data for all workflows (serves DoD-2).
+Context (read only these): the workflow list in the project card; `src/` from T-001.
+Files you may touch: `src/data/*.json`, `src/data/types.ts`, `src/data/data.test.ts`
+Files you must not touch: everything else
+Steps:
+1. Define TypeScript types for patient, hospital, doctor, slot, record (prescription, blood test with values, units and reference ranges, discharge summary), medicine, supplier, partner
+2. Create one fictional patient with ID format `DEMO-0001`, 3 fictional hospitals (names like 'Sample City Hospital'), 6 fictional doctors, about 10 records spread over 2 hospitals
+3. Create a medicine list of about 10 entries: active ingredient, strength, dosage form, route, release type (`immediate` or `extended`), combination flag, illustrative price, brand placeholder like 'BrandX'; use generic ingredient names only, no real brands, no real prices
+4. Add `"simulated": true` to every record
+5. Write a test that fails if any record lacks `simulated: true`
+Done when: types compile, data files exist, the test passes.
+Verify: `npx tsc --noEmit && npx vitest run`; paste results.
+Out of scope: real names, real hospitals, real brands, real prices.
+
+### T-003 | READY | P1 | size M | deps: T-002
+**Workflow 1: patient dashboard and timeline**
+Goal: Show a patient's records in one place (serves DoD-1).
+Context (read only these): `src/data/` from T-002; the route from T-001.
+Files you may touch: `src/features/records/*`, the route wiring in `src/App.tsx`, one test file
+Files you must not touch: `src/data/`, docs
+Steps:
+1. Show the sample patient profile
+2. Show a timeline of records sorted by date, with a filter by record type
+3. Open a record to see its detail; show blood-test values with units and reference ranges in a table
+4. Write a test that checks the timeline order and the filter
+Done when: the dashboard works and the test passes.
+Verify: `npx vitest run`; paste results.
+Out of scope: consent, doctor view.
+
+### T-004 | READY | P1 | size M | deps: T-003
+**Workflow 2: consent-based record sharing**
+Goal: Show doctor request, patient approval and logged access (serves DoD-4).
+Context (read only these): `src/data/`; `src/features/records/` from T-003.
+Files you may touch: `src/features/consent/*`, route wiring, one test file
+Files you must not touch: `src/data/`, other features
+Steps:
+1. Create an in-memory store for access requests and an access log
+2. Doctor view: pick a doctor, select records from other hospitals, send a request
+3. Patient view: list pending requests, approve or deny each
+4. Doctor view then shows only approved records
+5. Every request and every decision is appended to a visible access log with a timestamp
+6. Write tests: request then approve shows the record; deny hides it; each action adds a log entry
+Done when: the three tests pass and the flow works in the browser.
+Verify: `npx vitest run`; paste results.
+Out of scope: real login, real identity.
+
+### T-005 | READY | P2 | size M | deps: T-002
+**Workflow 3: appointment booking**
+Goal: Search, pick a slot, book, confirm (serves DoD-1).
+Context (read only these): `src/data/`.
+Files you may touch: `src/features/appointments/*`, route wiring, one test file
+Files you must not touch: `src/data/`, other features
+Steps:
+1. Search sample hospitals and doctors by name or speciality
+2. Show available slots; booking removes the slot
+3. Show a confirmation screen and a simulated reminder entry labelled 'simulated'
+4. Write a test: booking removes the slot and shows the confirmation
+Done when: booking works and the test passes.
+Verify: `npx vitest run`; paste results.
+Out of scope: real notifications, real hospitals.
+
+### T-006 | READY | P2 | size M | deps: T-002
+**Workflow 4: medication adherence**
+Goal: Schedules, simulated reminders and a dose history (serves DoD-1).
+Context (read only these): `src/data/` (medicine list).
+Files you may touch: `src/features/adherence/*`, route wiring, one test file
+Files you must not touch: `src/data/`, other features
+Steps:
+1. Add a medicine from the sample list with a dose schedule (times per day)
+2. Show today's doses as 'due'; simulated reminders appear as an in-page alert labelled 'simulated'
+3. Record each dose as taken, skipped or missed; show a history table
+4. Write a test: marking a dose changes its status and appears in the history
+Done when: the flow works and the test passes.
+Verify: `npx vitest run`; paste results.
+Out of scope: real push notifications, clinical dosing advice.
+
+### T-007 | READY | P2 | size M | deps: T-002
+**Workflow 5: generic medicine comparison (safety-critical)**
+Goal: Informational comparison with strict matching (serves DoD-3).
+Context (read only these): `src/data/` (medicine list).
+Files you may touch: `src/features/generics/*`, route wiring, one test file
+Files you must not touch: `src/data/`, other features
+Steps:
+1. Write a pure function `isEligibleAlternative(a, b)` that returns true only if active ingredient, strength, dosage form, route and release type are all equal, and neither product is a combination product with a different ingredient list
+2. Show the selected medicine's ingredient and characteristics, the eligible alternatives, prices and the saving
+3. Always show: 'Informational comparison only. Not medical advice. Ask your doctor or pharmacist before changing any medicine.'
+4. Show availability at sample suppliers
+5. Write table-driven tests: identical match is eligible; different strength is not; different release type is not; different dosage form is not; combination versus single ingredient is not
+Done when: all five test rows pass and the note is always visible.
+Verify: `npx vitest run`; paste results.
+Out of scope: clinical judgement, any claim that a product is safe to substitute.
+
+### T-008 | READY | P3 | size M | deps: T-007
+**Workflow 6: delivery simulation (stretch)**
+Goal: Simulated order tracking (serves DoD-1 stretch).
+Context (read only these): `src/data/` (medicines, partners).
+Files you may touch: `src/features/delivery/*`, route wiring, one test file
+Files you must not touch: `src/data/`, other features
+Steps:
+1. Select a medicine and a sample fulfilment partner
+2. Show an order that steps through placed, packed, dispatched, delivered when the user presses a 'advance (simulated)' button
+3. Label every status screen 'simulated'
+4. Write a test for the status sequence
+Done when: the sequence works and the test passes.
+Verify: `npx vitest run`; paste results.
+Out of scope: real partners, real logistics.
+
+### T-009 | READY | P2 | size S | deps: T-001
+**README status table**
+Goal: Say honestly what is real (serves DoD-5).
 Context (read only these): `README.md`.
+Files you may touch: `README.md` only
+Files you must not touch: code
+Steps:
+1. Add a table with one row per workflow and a column: working interface / simulated / not integrated / future capability
+2. Add one line: 'All data is fictional. Nothing here is medical advice.'
+3. Update the table as each workflow card finishes
+Done when: the table exists and matches reality.
+Verify: read it back; paste the table.
+Out of scope: new claims.
+
+### T-010 | READY | P3 | size S | deps: T-003
+**Privacy and network audit**
+Goal: Prove there are no network calls or real data (serves DoD-6).
+Context (read only these): `src/` (search only).
 Files you may touch: none (report only)
 Files you must not touch: everything
 Steps:
-1. List every link
-2. Open each; record OK or broken
-Done when: link table in the Work Log.
-Verify: the table.
-Out of scope: fixing links.
-
-### T-002 | BLOCKED | P3 | size M | deps: Owner promotion
-**Propose a prototype scope**
-Goal: DoD-2.
-Context (read only these): `docs/CONCEPT.md` prototype-scope section.
-Files you may touch: none until promoted
-Files you must not touch: everything
-Steps:
-1. Wait until the Owner promotes the project
-2. Then read `docs/CONCEPT.md`, pick one workflow, write a scope and a 2-week plan in the Work Log; stop and wait for approval
-Done when: scope note written; no code built.
-Verify: n/a
-Out of scope: building anything.
+1. Search `src/` and `index.html` for `fetch(`, `XMLHttpRequest`, `http://`, `https://`, `analytics`, `gtag`
+2. List every hit as `file:line`
+3. Search `src/data/` for anything that looks like a real phone number, email, or government ID
+Done when: a hit list (or 'none') is in the Work Log; each real finding has a follow-up card.
+Verify: the hit list.
+Out of scope: fixing findings.
 
 
 ## 6. Open Review Comments
@@ -194,5 +339,7 @@ _Empty._
 
 ## 9. Needs Owner (do not guess these)
 
-- **Promote or keep parked?** While parked the Owner should not send `go` here. After T-001 the queue is empty by design.
-- Hackathon name and whether a prototype was built; author and contribution line.
+- **Who is this prototype for?** (a government pitch, a hackathon, investors, or something else). This decides the polish level and whether we add a business or policy section.
+- **Confirm the default stack** (Vite, React, TypeScript, Tailwind, simulated data only), or tell us a different one before T-001 runs.
+- Hackathon name, whether a prototype was already built elsewhere, and your author and contribution line (README placeholders).
+- If you want a business model for Hospitel, say so: the concept document describes a public-welfare model and gives no revenue plan.
