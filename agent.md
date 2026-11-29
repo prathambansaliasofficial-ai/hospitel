@@ -170,7 +170,7 @@ Environment notes (versions, commands that failed and why):
 
 Statuses: `READY`, `IN PROGRESS`, `PARTIAL`, `DONE`, `BLOCKED`, `NEEDS-INFO`, `PROPOSED`. Card layout is fixed. Seed cards were written from the README; see rule 8.
 
-### T-001 | READY | P1 | size S | deps: none
+### T-001 | IN PROGRESS | P1 | size S | deps: none | started S001 2026-11-29 17:28 IST
 **Scaffold the app and the simulated-data banner**
 Goal: A runnable app skeleton with the safety banner on every page (serves DoD-1, DoD-2, DoD-6).
 Context (read only these): `README.md`; the default stack in the project card.
