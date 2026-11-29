@@ -10,7 +10,7 @@
 |---|---|
 | Session counter | 1 (next session S002) |
 | Last check-in | 2026-11-29 17:27 IST |
-| Last check-out | 2026-11-29 17:34 IST |
+| Last check-out | 2026-11-29 17:35 IST |
 | Work branch | `ai/work` (never commit to `main`) |
 | Open review comments | 0 |
 | Last verdict | PARTIAL (T-001 scaffold committed; runtime verification unavailable) |
@@ -186,6 +186,21 @@ Steps:
 Done when: the app builds, the test passes, the banner shows on every route.
 Verify: `npm ci && npm run build && npx vitest run`; paste the last 15 lines of each.
 Out of scope: any workflow logic, any data.
+
+### T-011 | READY | P1 | size S | deps: none
+**Complete T-001 lockfile and runtime verification**
+Goal: Make the scaffold reproducible and establish that the T-001 acceptance checks pass (serves DoD-1 and DoD-6).
+Context (read only these): `package.json`, `vite.config.ts`, `tsconfig.json`, `src/App.tsx`, `src/App.test.tsx`, `src/components/SimBanner.tsx`.
+Files you may touch: `package-lock.json` only; update T-001 status and session log in `agent.md` only after verification.
+Files you must not touch: application source, README, docs, and all other files.
+Steps:
+1. Generate a lockfile consistent with the exact dependencies in `package.json` using `npm install --package-lock-only`.
+2. Run `npm ci`, `npm run build`, and `npx vitest run`.
+3. If a command fails, diagnose and fix only dependency/lockfile issues; if a source defect is found, create a separate task card rather than expanding scope.
+4. If all checks pass, mark T-001 DONE and record the actual output; otherwise record PARTIAL/BLOCKED and the exact failure.
+Done when: the lockfile is committed and all three verification commands pass.
+Verify: `npm ci && npm run build && npx vitest run`; paste the actual output.
+Out of scope: workflow implementation, UI redesign, data creation, or changes to application source.
 
 ### T-002 | READY | P1 | size S | deps: T-001
 **Create the simulated data set**
@@ -389,9 +404,9 @@ Actual result (pasted):
 Decisions and assumptions: Kept the task's default stack and simulated-only boundary. Used lightweight hash navigation instead of adding a router dependency. Every route shares the same top-level banner. README uses npm install because no package lock exists yet.
 Not done / known gaps: Generate and commit package-lock.json; run npm ci, npm run build and npx vitest run in an environment with repository/network access; fix any failures those commands reveal. The six workflow pages are intentionally placeholders.
 Reviewer: inspect vite.config.ts and src/App.test.tsx first; verify npm ci/build/test once dependencies can be installed.
-Follow-up cards created: none.
+Follow-up cards created: T-011 (lockfile generation and runtime verification required to close T-001).
 Environment notes: Node v22.16.0 and npm 10.9.0 are installed globally. Git clone failed because github.com DNS could not resolve. No npm install, build or test command was run.
-S001 | check-out 2026-11-29 17:34 IST | task T-001 PARTIAL | open comments 0 | READY cards 9
+S001 | check-out 2026-11-29 17:35 IST | task T-001 PARTIAL | open comments 0 | READY cards 10
 
 ## 8. Closed history (one line per old session or closed comment)
 
