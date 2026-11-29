@@ -368,6 +368,22 @@ Verify: Fetch c8ee8d66502cac1313e79fdd59d0e210a8bd78d4 and confirm only agent.md
 Do not touch: application source, task cards, T-002 outcome, or other session logs.
 Status log: FIXED | S005 | 2026-11-29 21:57 IST | 8745e7d40a5fbc4f8aba1fad844ebe2ac86fac8e | fetched c8ee8d66502cac1313e79fdd59d0e210a8bd78d4; exact message and agent.md-only diff verified; SHA added to S004 ledger.
 
+### RC-6-1 | OPEN | Low | raised 2026-11-29 22:06 IST by S006 | about S005, no task
+File: agent.md (S005 Work Log, Commits subsection, lines 505-509 @ bf783b0d37a4dcd23857eefdf75922e9f64675b1)
+Problem: The S005 Work Log lists four commits but omits two later S005 bookkeeping commits:
+```
+d4d79443be9350bfbb4e8b7323a04b208a7ada52 [S005] record session bookkeeping commits
+bd628bc545c15755f9de354732d9374743650e3a [S005] check-out
+```
+Both commits modify only agent.md.
+Why it matters: The session ledger must include every commit made by the session, including the final ledger and check-out commits, so later reviewers can reconstruct the complete history.
+Exact fix:
+1. Add both omitted SHAs with their exact commit messages to the S005 Work Log Commits subsection, after 188fd5a50afe3e52e2eb468b00fc3d9fed1dd213.
+2. Keep the session outcome unchanged.
+Verify: Fetch both SHAs; confirm each changes only agent.md. Read back the S005 Commits subsection and confirm all six S005 commits are listed.
+Do not touch: application source, task cards, S005's no-task result, or any other session's log.
+Status log: OPEN
+
 ### RC-2-1 | BLOCKED | High | raised 2026-11-29 17:36 IST by S002 | about S001, task T-001
 File: package.json (root dependency manifest, lines 1-31 @ 96fca709ef1181420222fc2bb386b5de96f4b69c)
 Problem: The branch has no `package-lock.json`. A direct fetch of `package-lock.json` from `ai/work` returned GitHub 404. The package manifest pins direct dependency versions, but does not lock the complete dependency tree. A clean `npm ci` therefore cannot run.
