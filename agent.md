@@ -369,6 +369,17 @@ Verify: Fetch 577adb85752319eafb69d6748c864a36bc05e8ec and confirm its exact mes
 Do not touch: application source, task cards, other session logs, or main.
 Status log: FIXED | S008 | 2026-11-29 22:17 IST | 246801629abda8f49699ce494c3af37962344f66 | fetched commit 577adb85752319eafb69d6748c864a36bc05e8ec; exact SHA and message now recorded under S007 Work Log Commits.
 
+### RC-9-1 | OPEN | Low | raised 2026-11-29 22:37 IST by S009, about S008, no task
+File: agent.md (S008 Work Log, Commits subsection, lines 509-517 @ fb50197261d154b39d4d85479dc384ec373f2fe5)
+Problem: The S008 Work Log lists eight commits but omits the final post-checkout commit fb50197261d154b39d4d85479dc384ec373f2fe5, titled "[S008] finalize review status and ledger". Fetched commit metadata confirms it changes only agent.md.
+Why it matters: The session ledger must enumerate every commit attributable to the session so a later reviewer can reconstruct and audit the complete history.
+Exact fix:
+1. Add the exact SHA and exact commit message under the S008 Work Log "Commits:" list, after 3af9b1422960c2bba24ba0f03325364b232cf6ef.
+2. Do not alter the historical checkout time or the commit itself.
+Verify: Fetch fb50197261d154b39d4d85479dc384ec373f2fe5 and confirm its exact message and agent.md-only diff; fetch agent.md and confirm the SHA/message appears under S008 Work Log Commits.
+Do not touch: application source, task cards, other session logs, or main.
+Status log: OPEN
+
 ### RC-2-1 | BLOCKED | High | raised 2026-11-29 17:36 IST by S002 | about S001, task T-001
 File: package.json (root dependency manifest, lines 1-31 @ 96fca709ef1181420222fc2bb386b5de96f4b69c)
 Problem: The branch has no `package-lock.json`. A direct fetch of `package-lock.json` from `ai/work` returned GitHub 404. The package manifest pins direct dependency versions, but does not lock the complete dependency tree. A clean `npm ci` therefore cannot run.
@@ -394,6 +405,8 @@ Status log: FIXED | S007 | 2026-11-29 22:10 IST | a718d9d0653eafa68796f81effab02
 ## 7. Session Log
 
 S009 | check-in 2026-11-29 22:36 IST | agent: GPT-6 via GitHub connector | branch ai/work @ fb50197
+
+S009 | Step 2 | 2026-11-29 22:37 IST | RC-2-1 remains BLOCKED; skipped per Owner instruction. RC-8-1 and RC-7-1 are FIXED. RC-9-1 raised for the S008 post-checkout ledger omission.
 
 S006 | check-in 2026-11-29 22:05 IST | agent: GPT-6 via GitHub connector | branch ai/work @ bd628bc
 Step 2: RC-2-1 remains BLOCKED; skipped per Owner instruction. RC-6-1 raised and fixed in 9df40b414630838da67a64175563471f65cda3c0.
@@ -535,6 +548,18 @@ Next session: Resume T-002 only when a checkout/dependency environment allows Ty
 
 
 
+
+#### Review by S009 of S008 (2026-11-29 22:37 IST)
+Reviewed: S008 Work Log and all nine S008 commits; RC-9-1 raised for the omitted final post-checkout commit.
+Verdict: APPROVED WITH COMMENTS
+Verified (check -> command -> result):
+  1. S008 commit scope -> fetched all eight listed SHAs and the omitted final SHA -> all 9/9 commits change only agent.md; no application source changed in S008.
+  2. Commit ledger -> fetched fb50197261d154b39d4d85479dc384ec373f2fe5 -> exact message is "[S008] finalize review status and ledger"; this SHA was absent from S008 Work Log Commits, so RC-9-1 records the exact correction.
+  3. Dataset invariants -> fetched and parsed src/data/demo.json -> valid JSON; patient DEMO-0001 with simulated=true; hospitals 3, doctors 6, records 10, medicines 10, appointment_slots 6, suppliers 3, delivery_partners 2; all seven entity collections have simulated=true.
+  4. Dependency gate -> inspected T-001 through T-011 -> T-001 and T-002 remain PARTIAL; T-011 remains BLOCKED; eight READY cards remain gated by unfinished dependencies; zero eligible READY tasks.
+  5. Runtime honesty -> TypeScript/Vitest/build were NOT RUN; no local checkout/dependency environment is available; S008 makes no runtime-pass claim. No npm registry retry was made.
+Comments raised: RC-9-1 (Low). RC-2-1 remains BLOCKED; skipped per Owner instruction.
+S009 | Slot 1 complete | 2026-11-29 22:37 IST | fixed 0 | disputed 0 | blocked 1 | raised 1 | verdict APPROVED WITH COMMENTS.
 
 ## 8. Closed history (one line per old session or closed comment)
 
