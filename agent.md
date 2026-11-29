@@ -357,7 +357,7 @@ Exact fix:
 2. Keep the entries in chronological order and do not change the recorded task outcome.
 Verify: Fetch the three SHAs from GitHub and confirm each modifies only agent.md; then read back the S002 Commits subsection and confirm all six S002 commits are listed.
 Do not touch: application source, task cards, RC-2-1 status, or any other session's log.
-Status log: OPEN
+Status log: FIXED | S004 | 2026-11-29 18:09 IST | pending commit SHA | fetched all three omitted commits; each diff modifies only agent.md; S002 ledger now lists all six commits in chronological sequence and uses exact messages.
 
 ### RC-2-1 | BLOCKED | High | raised 2026-11-29 17:36 IST by S002 | about S001, task T-001
 File: package.json (root dependency manifest, lines 1-31 @ 96fca709ef1181420222fc2bb386b5de96f4b69c)
@@ -459,8 +459,11 @@ Files changed:
   | agent.md | S002 check-in, review record, RC-2-1, T-011 status and session log | preserve session continuity |
 Commits:
   eb95925d650d1ee73b65278af9c0e24863c30a33 [S002] check-in
+  428e3e3600102f324d44b6396ecafb70c18c4182 [S002] check-in
   1adcbd24044eeee2843a176acda6e1745de2e979 [S002][T-011] start lockfile verification
-  47b72633f2e395a7f7139700e854ddf7ced77475 [S002] record blocked check-out and review (previous session log update)
+  405f97fdcecbb2c2152044073ff4eb33052e360e [S002] finalize review and session log
+  47b72633f2e395a7f7139700e854ddf7ced77475 [S002] check-out
+  d37df6021de11e0e66b1ea9e5eca03fec627a125 [S002] refresh check-out state
 How to verify:
   1. Compare `main...ai/work` and confirm only T-001 scaffold files, README and agent log are changed.
   2. Fetch `src/App.tsx` and confirm `SimBanner` is rendered in the common shell and the six workflow paths are present.
