@@ -10,7 +10,7 @@
 |---|---|
 | Session counter | 4 (next session S005) |
 | Last check-in | 2026-11-29 18:08 IST |
-| Last check-out | 2026-11-29 18:04 IST |
+| Last check-out | 2026-11-29 18:10 IST |
 | Work branch | `ai/work` (never commit to `main`) |
 | Open review comments | 1 |
 | Last verdict | APPROVED WITH COMMENTS (S003 review; lockfile blocker remains) |
@@ -187,7 +187,7 @@ Done when: the app builds, the test passes, the banner shows on every route.
 Verify: `npm ci && npm run build && npx vitest run`; paste the last 15 lines of each.
 Out of scope: any workflow logic, any data.
 
-### T-011 | BLOCKED | P1 | size S | deps: none | blocked S003 2026-11-29 18:04 IST (npm registry access unavailable; lockfile still not generated)
+### T-011 | BLOCKED | P1 | size S | deps: none | blocked S003 2026-11-29 18:04 IST (npm registry access unavailable; lockfile still not generated; skipped S004 per Owner instruction)
 **Complete T-001 lockfile and runtime verification**
 Goal: Make the scaffold reproducible and establish that the T-001 acceptance checks pass (serves DoD-1 and DoD-6).
 Context (read only these): `package.json`, `vite.config.ts`, `tsconfig.json`, `src/App.tsx`, `src/App.test.tsx`, `src/components/SimBanner.tsx`.
@@ -202,7 +202,7 @@ Done when: the lockfile is committed and all three verification commands pass.
 Verify: `npm ci && npm run build && npx vitest run`; paste the actual output.
 Out of scope: workflow implementation, UI redesign, data creation, or changes to application source.
 
-### T-002 | IN PROGRESS | P1 | size S | deps: T-001 | started S004 2026-11-29 18:10 IST (Owner explicitly authorized proceeding while T-001 runtime verification remains PARTIAL; scaffold source files are present)
+### T-002 | PARTIAL | P1 | size S | deps: T-001 | updated S004 2026-11-29 18:10 IST (data and tests authored; TypeScript/Vitest verification NOT RUN because no local checkout or installed dependencies; owner authorized proceeding while T-001 remains PARTIAL)
 **Create the simulated data set**
 Goal: Fictional data for all workflows (serves DoD-2).
 Context (read only these): the workflow list in the project card; `src/` from T-001.
@@ -542,6 +542,42 @@ Comments raised: none. RC-2-1 remains BLOCKED.
 S004 | Slot 1 complete | 2026-11-29 18:09 IST | fixed 1 | disputed 0 | blocked 1 | raised 0 | verdict APPROVED WITH COMMENTS.
 
 S003 | check-out 2026-11-29 18:04 IST | task T-011 BLOCKED | open comments 1 | READY cards 9
+
+### S004 Work Log | task T-002 | 2026-11-29 18:08 to 18:10 IST
+Task: Create the simulated data set. Status after: PARTIAL.
+Owner note: "leave the task that you are not able to do, or blocked, but properly mention it in doc, and do the next task". T-011 was left BLOCKED and skipped. Owner explicitly authorized proceeding with T-002 while T-001 remains PARTIAL because the scaffold source files are present.
+What I did: Fixed RC-3-1 by adding the three omitted agent.md-only commits to the S002 ledger. Reviewed the three commits listed in S003's Work Log; each changes only agent.md, and the lockfile remains absent. Created a fictional dataset containing one demo patient, three sample hospitals, six sample doctors, ten records across two hospitals, ten generic-medicine entries, six appointment slots, three sample suppliers and two sample delivery partners. Added TypeScript interfaces and Vitest tests for simulated flags and required sample coverage. All entities are marked simulated; medicine prices are explicitly illustrative and all brand names are placeholders.
+Files changed:
+  | agent.md | S004 check-in, RC-3-1 resolution, S003 review, T-002 status and work log | session audit trail |
+  | src/data/demo.json | fictional patient, hospital, doctor, record, medicine, slot, supplier and partner data | sample data for workflows |
+  | src/data/types.ts | TypeScript interfaces and unions for the dataset | shared data contracts |
+  | src/data/data.test.ts | tests for simulated flags and sample counts | prevent accidental unsimulated data |
+Commits:
+  d72e4376484eb934519010aa903ba83cd8993db8 [S004] check-in
+  9383f20917a9160e58b09d3de36783c701642db3 [S004][RC-3-1] fix: complete S002 commit ledger
+  635a74c84d04a10132f00c7b480832651819e368 [S004] slot 1 complete
+  2332bf243e7d034bc06e94856d555b9e1f63d06f [S004][T-002] start simulated data task
+  6dd4335580917ee2e5c930b47d9b6b040adefa1a [S004][T-002] add fictional healthcare sample data
+  df022441d490a584534d0966e3edfc148b612f9d [S004][T-002] define sample data types
+  9d7ed2d14bab4d9bfe037efdc3203ea07e4073ef [S004][T-002] test simulated data invariants
+  5b8e40ff532626c29aead56242e523bc4af77189 [S004][T-002] align release type values with task schema
+  1b6386e0b0e21bb189d4c7c158b1d1878e444606 [S004][T-002] compact fictional data fixture
+  88b5f5e990921df4d5bdcd06cbb8393508887ee6 [S004][T-002] define compact sample data types
+  dca31fdd5d279c8e7a9e95c68adf7d59b7830a77 [S004][T-002] assert simulated data invariants
+How to verify:
+  1. Read src/data/demo.json; parse JSON and validate collection counts and simulated flags.
+  2. Run npx tsc --noEmit && npx vitest run in a dependency-installed checkout.
+Actual result (pasted):
+  GitHub read-back + JavaScript validation: all passed — valid JSON; patient ID DEMO-0001; 3 hospitals; 6 doctors; 10 records; records belong to exactly 2 hospitals; 10 medicines; every top-level entity has simulated=true; all medicine release_type values are immediate or extended; required medicine fields are present.
+  npx tsc --noEmit: NOT RUN — no local repository checkout/dependencies available in this environment.
+  npx vitest run: NOT RUN — no local repository checkout/dependencies available in this environment.
+  Build: NOT RUN (not part of T-002 verification; T-001/T-011 remains outstanding).
+Decisions and assumptions: Used explicitly fictional Demo/Sample identities and DEMO-prefixed IDs. All prices are labelled illustrative, not real market prices. Brand labels are placeholders only. The third hospital is available for future appointment demonstrations; the ten medical records are spread across exactly two hospitals as required. The dataset is not yet wired into the UI because that belongs to later workflow tasks.
+Not done / known gaps: T-002 remains PARTIAL until TypeScript and Vitest verification can actually run. T-001 remains PARTIAL and T-011 remains BLOCKED because a generated package-lock.json and clean install/build/test evidence are missing. No real patient, hospital, doctor, supplier or partner data was used.
+Reviewer: inspect src/data/demo.json, then src/data/types.ts and src/data/data.test.ts; run the two task verification commands when dependencies are available.
+Follow-up cards created: none; runtime verification is covered by the existing lockfile/environment blocker.
+Environment notes: GitHub connector can read/write ai/work, but this session has no local repository checkout or installed node dependencies. The earlier npm registry timeout remains the reason T-011 was skipped per Owner instruction.
+S004 | check-out 2026-11-29 18:10 IST | task T-002 PARTIAL | open comments 1 | READY cards 8
 
 ## 8. Closed history (one line per old session or closed comment)
 
