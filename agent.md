@@ -10,10 +10,10 @@
 |---|---|
 | Session counter | 1 (next session S002) |
 | Last check-in | 2026-11-29 17:27 IST |
-| Last check-out | none |
+| Last check-out | 2026-11-29 17:34 IST |
 | Work branch | `ai/work` (never commit to `main`) |
 | Open review comments | 0 |
-| Last verdict | none |
+| Last verdict | PARTIAL (T-001 scaffold committed; runtime verification unavailable) |
 
 ## 1. Ground rules (read every session, they are short)
 
@@ -170,7 +170,7 @@ Environment notes (versions, commands that failed and why):
 
 Statuses: `READY`, `IN PROGRESS`, `PARTIAL`, `DONE`, `BLOCKED`, `NEEDS-INFO`, `PROPOSED`. Card layout is fixed. Seed cards were written from the README; see rule 8.
 
-### T-001 | IN PROGRESS | P1 | size S | deps: none | started S001 2026-11-29 17:28 IST
+### T-001 | PARTIAL | P1 | size S | deps: none | updated S001 2026-11-29 17:34 IST
 **Scaffold the app and the simulated-data banner**
 Goal: A runnable app skeleton with the safety banner on every page (serves DoD-1, DoD-2, DoD-6).
 Context (read only these): `README.md`; the default stack in the project card.
@@ -335,6 +335,63 @@ S001 | check-in 2026-11-29 17:27 IST | agent: GPT-6 via GitHub connector | branc
 Step 2: none (first session; no open review comments).
 Step 3: N/A (first session).
 S001 | Slot 1 complete | 2026-11-29 17:28 IST | fixed 0 | disputed 0 | blocked 0 | raised 0 | verdict N/A (first session; no prior work to review).
+
+### S001 Work Log | task T-001 | 2026-11-29 17:28 to 17:34 IST
+Task: Scaffold the app and the simulated-data banner. Status after: PARTIAL.
+Owner note: "start working accordingly" (treated as the go command; default stack retained).
+What I did: Created the `ai/work` branch from `main` and built a Vite + React + TypeScript scaffold with Tailwind CSS and Vitest configuration. Added a shared simulated-data warning banner at the application root so it remains visible on the home page and all six workflow routes. Added a home page linking to six placeholder workflow screens and a test for the banner on the home and Medical Records route. Added prototype setup instructions to the README. Corrected the Vitest config import, made the route test wait for the hash-change render, and added Node/Vitest TypeScript types after reviewing the scaffold. Runtime verification is incomplete: the available environment could not clone the repository because DNS resolution for github.com failed, and no dependency installation or test execution was possible.
+Files changed:
+  | package.json | Vite/React/TypeScript/Tailwind/Vitest dependencies and scripts | establish default frontend stack |
+  | vite.config.ts | React plugin and jsdom/Vitest setup | configure build and tests |
+  | tsconfig.json | strict TypeScript and Vitest/Node types | type-check app and test config |
+  | tailwind.config.js | source scan paths | enable Tailwind classes |
+  | postcss.config.js | Tailwind and Autoprefixer | process styles |
+  | index.html | application shell and entry point | bootstrap Vite app |
+  | src/main.tsx | React entry point | mount app |
+  | src/App.tsx | home page and six hash-routed workflow placeholders | provide clickable navigation |
+  | src/components/SimBanner.tsx | global simulated-data warning | keep safety warning visible |
+  | src/App.test.tsx | banner and navigation test | verify banner on home and workflow route |
+  | src/test-setup.ts | jest-dom Vitest matchers | enable DOM assertions |
+  | src/index.css | Tailwind directives and base styles | provide app styling |
+  | .gitignore | build output, dependencies and environment files | avoid committing generated/private files |
+  | README.md | Run the prototype section | document local setup and commands |
+Commits:
+  a0de4de [S001][T-001] start scaffold task
+  04f9d6f [S001][T-001] scaffold package.json
+  633f374 [S001][T-001] scaffold vite.config.ts
+  462f465 [S001][T-001] scaffold tsconfig.json
+  b85b67e [S001][T-001] scaffold tailwind.config.js
+  9c90272 [S001][T-001] scaffold postcss.config.js
+  d95957c [S001][T-001] scaffold index.html
+  89e45ae [S001][T-001] scaffold src/main.tsx
+  6f3e556 [S001][T-001] scaffold src/components/SimBanner.tsx
+  5d425db [S001][T-001] scaffold src/App.tsx
+  1bddfab [S001][T-001] scaffold src/App.test.tsx
+  cc1a72c [S001][T-001] scaffold src/test-setup.ts
+  97c3b56 [S001][T-001] scaffold src/index.css
+  4f8101b [S001][T-001] scaffold .gitignore
+  adac9e3 [S001][T-001] configure Vitest types
+  378069e [S001][T-001] await hash route transition in test
+  96fca70 [S001][T-001] add Node type dependency
+  14b7bb8 [S001][T-001] configure TypeScript test and Node types
+  4b19557 [S001][T-001] document prototype setup
+How to verify:
+  npm install
+  npm run dev
+  npm run build
+  npm test
+  Task-card verification: npm ci && npm run build && npx vitest run
+Actual result (pasted):
+  NOT RUN — local repository checkout/dependency installation/build/tests unavailable in this session.
+  Attempted: git clone --branch ai/work https://github.com/prathambansaliasofficial-ai/hospitel.git /tmp/hospitel
+  Output: fatal: unable to access 'https://github.com/prathambansaliasofficial-ai/hospitel.git/': Could not resolve host: github.com
+  package-lock.json: NOT CREATED; npm ci cannot be considered verified.
+Decisions and assumptions: Kept the task's default stack and simulated-only boundary. Used lightweight hash navigation instead of adding a router dependency. Every route shares the same top-level banner. README uses npm install because no package lock exists yet.
+Not done / known gaps: Generate and commit package-lock.json; run npm ci, npm run build and npx vitest run in an environment with repository/network access; fix any failures those commands reveal. The six workflow pages are intentionally placeholders.
+Reviewer: inspect vite.config.ts and src/App.test.tsx first; verify npm ci/build/test once dependencies can be installed.
+Follow-up cards created: none.
+Environment notes: Node v22.16.0 and npm 10.9.0 are installed globally. Git clone failed because github.com DNS could not resolve. No npm install, build or test command was run.
+S001 | check-out 2026-11-29 17:34 IST | task T-001 PARTIAL | open comments 0 | READY cards 9
 
 ## 8. Closed history (one line per old session or closed comment)
 
