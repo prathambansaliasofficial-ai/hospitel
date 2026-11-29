@@ -13,7 +13,7 @@
 | Last check-out | 2026-11-29 22:18 IST |
 | Work branch | `ai/work` (never commit to `main`) |
 | Open review comments | 1 |
-| Last verdict | APPROVED WITH COMMENTS (S007 review; RC-8-1 fixed; RC-2-1 remains blocked) |
+| Last verdict | APPROVED WITH COMMENTS (S008 review; RC-9-1 fixed; RC-2-1 remains blocked) |
 
 ## 1. Ground rules (read every session, they are short)
 
@@ -555,6 +555,7 @@ Commits:
   4e5ccb3e05bbf491275eb729f2c218654840ea06 [S009][RC-9-1] fix: record S008 post-checkout commit
   7c3a0be6e2f18581d4a47a0eef7acbc4f173bf0e [S009][RC-9-1] close ledger review comment
   7f9d20775ec770a27a89a0fe86cfc2781ff5d873 [S009] slot 1 complete: review S008 and archive S006
+  2255a909f8579c5bb2cbbe880cfa185a78ada811 [S009] record no-task outcome and archive S006
 How to verify:
   1. Fetch all nine S008 SHAs in its Work Log plus fb50197261d154b39d4d85479dc384ec373f2fe5; each changes only agent.md, and the final SHA/message appears in S008's ledger.
   2. Parse src/data/demo.json; confirm patient DEMO-0001, hospitals 3, doctors 6, records 10, medicines 10, appointment_slots 6, suppliers 3, delivery_partners 2, and simulated=true on patient and all seven collections.
