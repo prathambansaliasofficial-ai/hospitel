@@ -557,6 +557,7 @@ Commits:
   7f9d20775ec770a27a89a0fe86cfc2781ff5d873 [S009] slot 1 complete: review S008 and archive S006
   2255a909f8579c5bb2cbbe880cfa185a78ada811 [S009] record no-task outcome and archive S006
   b32941f781bbfb4230fd7b51d63cf5e119707589 [S009] record session ledger updates
+  0f001b52ca9cc66f0cec166399434f6299c231e8 [S009] check-out
 How to verify:
   1. Fetch all nine S008 SHAs in its Work Log plus fb50197261d154b39d4d85479dc384ec373f2fe5; each changes only agent.md, and the final SHA/message appears in S008's ledger.
   2. Parse src/data/demo.json; confirm patient DEMO-0001, hospitals 3, doctors 6, records 10, medicines 10, appointment_slots 6, suppliers 3, delivery_partners 2, and simulated=true on patient and all seven collections.
