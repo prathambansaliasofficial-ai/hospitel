@@ -1,0 +1,57 @@
+{
+  "patient": { "id": "DEMO-0001", "display_name": "Demo Patient One", "age": 34, "simulated": true },
+  "hospitals": [
+    { "id": "HOSP-DEMO-01", "name": "Sample City Hospital", "city": "Sample City", "simulated": true },
+    { "id": "HOSP-DEMO-02", "name": "Northstar Demo Hospital", "city": "Sample City", "simulated": true },
+    { "id": "HOSP-DEMO-03", "name": "Riverside Sample Clinic", "city": "Sample City", "simulated": true }
+  ],
+  "doctors": [
+    { "id": "DOC-DEMO-01", "name": "Dr. Mira Sample", "specialty": "General Medicine", "hospital_id": "HOSP-DEMO-01", "simulated": true },
+    { "id": "DOC-DEMO-02", "name": "Dr. Kiran Demo", "specialty": "Cardiology", "hospital_id": "HOSP-DEMO-01", "simulated": true },
+    { "id": "DOC-DEMO-03", "name": "Dr. Neel Example", "specialty": "Endocrinology", "hospital_id": "HOSP-DEMO-01", "simulated": true },
+    { "id": "DOC-DEMO-04", "name": "Dr. Tara Sample", "specialty": "General Medicine", "hospital_id": "HOSP-DEMO-02", "simulated": true },
+    { "id": "DOC-DEMO-05", "name": "Dr. Dev Demo", "specialty": "Pulmonology", "hospital_id": "HOSP-DEMO-02", "simulated": true },
+    { "id": "DOC-DEMO-06", "name": "Dr. Riya Example", "specialty": "Dermatology", "hospital_id": "HOSP-DEMO-02", "simulated": true }
+  ],
+  "records": [
+    { "id": "REC-DEMO-001", "type": "consultation_note", "title": "Initial general consultation", "date": "2026-01-12", "hospital_id": "HOSP-DEMO-01", "summary": "Routine fictional visit; no diagnosis implied.", "simulated": true },
+    { "id": "REC-DEMO-002", "type": "blood_test", "title": "Complete blood count", "date": "2026-01-12", "hospital_id": "HOSP-DEMO-01", "summary": "Illustrative sample values only.", "results": [{ "name": "Haemoglobin", "value": 13.8, "unit": "g/dL", "reference_range": "12.0-16.0" }, { "name": "White blood cells", "value": 6.4, "unit": "10^3/uL", "reference_range": "4.0-11.0" }], "simulated": true },
+    { "id": "REC-DEMO-003", "type": "prescription", "title": "Sample prescription record A", "date": "2026-01-12", "hospital_id": "HOSP-DEMO-01", "summary": "Display-only example; not a valid prescription.", "medicine_ids": ["MED-DEMO-01"], "simulated": true },
+    { "id": "REC-DEMO-004", "type": "imaging_report", "title": "Chest X-ray report", "date": "2026-02-03", "hospital_id": "HOSP-DEMO-01", "summary": "Fictional report placeholder; no clinical interpretation.", "simulated": true },
+    { "id": "REC-DEMO-005", "type": "blood_test", "title": "Metabolic panel", "date": "2026-02-03", "hospital_id": "HOSP-DEMO-01", "summary": "Illustrative sample values only.", "results": [{ "name": "Glucose", "value": 92, "unit": "mg/dL", "reference_range": "70-99" }, { "name": "Sodium", "value": 139, "unit": "mmol/L", "reference_range": "135-145" }], "simulated": true },
+    { "id": "REC-DEMO-006", "type": "discharge_summary", "title": "Short-stay discharge summary", "date": "2026-02-04", "hospital_id": "HOSP-DEMO-01", "summary": "Fictional summary demonstrating a document entry.", "simulated": true },
+    { "id": "REC-DEMO-007", "type": "consultation_note", "title": "Follow-up consultation", "date": "2026-03-18", "hospital_id": "HOSP-DEMO-02", "summary": "Routine fictional follow-up entry.", "simulated": true },
+    { "id": "REC-DEMO-008", "type": "prescription", "title": "Sample prescription record B", "date": "2026-03-18", "hospital_id": "HOSP-DEMO-02", "summary": "Display-only example; not a valid prescription.", "medicine_ids": ["MED-DEMO-02", "MED-DEMO-03"], "simulated": true },
+    { "id": "REC-DEMO-009", "type": "blood_test", "title": "Lipid profile", "date": "2026-04-02", "hospital_id": "HOSP-DEMO-02", "summary": "Illustrative sample values only.", "results": [{ "name": "Total cholesterol", "value": 172, "unit": "mg/dL", "reference_range": "Below 200" }, { "name": "HDL cholesterol", "value": 52, "unit": "mg/dL", "reference_range": "Above 40" }], "simulated": true },
+    { "id": "REC-DEMO-010", "type": "discharge_summary", "title": "Day-care discharge summary", "date": "2026-04-02", "hospital_id": "HOSP-DEMO-02", "summary": "Fictional summary demonstrating a second hospital record.", "simulated": true }
+  ],
+  "medicines": [
+    { "id": "MED-DEMO-01", "name": "Paracetamol", "active_ingredient": "paracetamol", "strength": "500 mg", "dosage_form": "tablet", "route": "oral", "release_type": "immediate", "combination": false, "illustrative_price_rupees": 8, "brand_placeholder": "BrandX Demo", "simulated": true },
+    { "id": "MED-DEMO-02", "name": "Metformin", "active_ingredient": "metformin", "strength": "500 mg", "dosage_form": "tablet", "route": "oral", "release_type": "immediate", "combination": false, "illustrative_price_rupees": 12, "brand_placeholder": "BrandY Demo", "simulated": true },
+    { "id": "MED-DEMO-03", "name": "Cetirizine", "active_ingredient": "cetirizine", "strength": "10 mg", "dosage_form": "tablet", "route": "oral", "release_type": "immediate", "combination": false, "illustrative_price_rupees": 6, "brand_placeholder": "BrandZ Demo", "simulated": true },
+    { "id": "MED-DEMO-04", "name": "Amoxicillin", "active_ingredient": "amoxicillin", "strength": "500 mg", "dosage_form": "capsule", "route": "oral", "release_type": "immediate", "combination": false, "illustrative_price_rupees": 18, "brand_placeholder": "BrandA Demo", "simulated": true },
+    { "id": "MED-DEMO-05", "name": "Amoxicillin + clavulanic acid", "active_ingredient": "amoxicillin + clavulanic acid", "strength": "500 mg + 125 mg", "dosage_form": "tablet", "route": "oral", "release_type": "immediate", "combination": true, "illustrative_price_rupees": 32, "brand_placeholder": "BrandB Demo", "simulated": true },
+    { "id": "MED-DEMO-06", "name": "Atorvastatin", "active_ingredient": "atorvastatin", "strength": "10 mg", "dosage_form": "tablet", "route": "oral", "release_type": "immediate", "combination": false, "illustrative_price_rupees": 15, "brand_placeholder": "BrandC Demo", "simulated": true },
+    { "id": "MED-DEMO-07", "name": "Amlodipine", "active_ingredient": "amlodipine", "strength": "5 mg", "dosage_form": "tablet", "route": "oral", "release_type": "immediate", "combination": false, "illustrative_price_rupees": 9, "brand_placeholder": "BrandD Demo", "simulated": true },
+    { "id": "MED-DEMO-08", "name": "Omeprazole", "active_ingredient": "omeprazole", "strength": "20 mg", "dosage_form": "capsule", "route": "oral", "release_type": "delayed_release", "combination": false, "illustrative_price_rupees": 11, "brand_placeholder": "BrandE Demo", "simulated": true },
+    { "id": "MED-DEMO-09", "name": "Salbutamol", "active_ingredient": "salbutamol", "strength": "100 mcg/actuation", "dosage_form": "inhaler", "route": "inhalation", "release_type": "immediate", "combination": false, "illustrative_price_rupees": 45, "brand_placeholder": "BrandF Demo", "simulated": true },
+    { "id": "MED-DEMO-10", "name": "Oral rehydration salts", "active_ingredient": "glucose + sodium chloride + potassium chloride + trisodium citrate", "strength": "standard sachet", "dosage_form": "powder", "route": "oral", "release_type": "immediate", "combination": true, "illustrative_price_rupees": 5, "brand_placeholder": "BrandG Demo", "simulated": true }
+  ],
+  "appointment_slots": [
+    { "id": "SLOT-DEMO-01", "doctor_id": "DOC-DEMO-01", "date": "2026-12-02", "time": "10:00", "available": true, "simulated": true },
+    { "id": "SLOT-DEMO-02", "doctor_id": "DOC-DEMO-02", "date": "2026-12-02", "time": "11:30", "available": true, "simulated": true },
+    { "id": "SLOT-DEMO-03", "doctor_id": "DOC-DEMO-03", "date": "2026-12-03", "time": "09:30", "available": true, "simulated": true },
+    { "id": "SLOT-DEMO-04", "doctor_id": "DOC-DEMO-04", "date": "2026-12-03", "time": "12:00", "available": true, "simulated": true },
+    { "id": "SLOT-DEMO-05", "doctor_id": "DOC-DEMO-05", "date": "2026-12-04", "time": "14:00", "available": false, "simulated": true },
+    { "id": "SLOT-DEMO-06", "doctor_id": "DOC-DEMO-06", "date": "2026-12-04", "time": "15:30", "available": true, "simulated": true }
+  ],
+  "suppliers": [
+    { "id": "SUP-DEMO-01", "name": "Sample Supplier One", "city": "Sample City", "simulated": true },
+    { "id": "SUP-DEMO-02", "name": "Sample Supplier Two", "city": "Sample City", "simulated": true },
+    { "id": "SUP-DEMO-03", "name": "Sample Supplier Three", "city": "Sample City", "simulated": true }
+  ],
+  "delivery_partners": [
+    { "id": "PARTNER-DEMO-01", "name": "Sample Courier Partner", "service_area": "Sample City", "simulated": true },
+    { "id": "PARTNER-DEMO-02", "name": "Demo Delivery Network", "service_area": "Sample City", "simulated": true }
+  ]
+}
