@@ -13,7 +13,7 @@
 | Last check-out | 2026-11-29 18:10 IST |
 | Work branch | `ai/work` (never commit to `main`) |
 | Open review comments | 1 |
-| Last verdict | APPROVED WITH COMMENTS (S003 review; lockfile blocker remains) |
+| Last verdict | APPROVED WITH COMMENTS (S004 review; RC-2-1 remains blocked) |
 
 ## 1. Ground rules (read every session, they are short)
 
@@ -366,7 +366,7 @@ Why it matters: The session ledger should include post-check-out bookkeeping com
 Exact fix: Add the missing SHA and exact commit message to the S004 Commits subsection, marked as a post-check-out ledger correction. Do not alter application files or task outcome.
 Verify: Fetch c8ee8d66502cac1313e79fdd59d0e210a8bd78d4 and confirm only agent.md changed; read back the S004 Commits subsection and confirm the SHA appears.
 Do not touch: application source, task cards, T-002 outcome, or other session logs.
-Status log: FIXED | S005 | 2026-11-29 21:57 IST | pending commit SHA | fetched c8ee8d66502cac1313e79fdd59d0e210a8bd78d4; exact message and agent.md-only diff verified; SHA added to S004 ledger.
+Status log: FIXED | S005 | 2026-11-29 21:57 IST | 8745e7d40a5fbc4f8aba1fad844ebe2ac86fac8e | fetched c8ee8d66502cac1313e79fdd59d0e210a8bd78d4; exact message and agent.md-only diff verified; SHA added to S004 ledger.
 
 ### RC-2-1 | BLOCKED | High | raised 2026-11-29 17:36 IST by S002 | about S001, task T-001
 File: package.json (root dependency manifest, lines 1-31 @ 96fca709ef1181420222fc2bb386b5de96f4b69c)
@@ -588,6 +588,42 @@ Not done / known gaps: T-002 remains PARTIAL until TypeScript and Vitest verific
 Reviewer: inspect src/data/demo.json, then src/data/types.ts and src/data/data.test.ts; run the two task verification commands when dependencies are available.
 Follow-up cards created: none; runtime verification is covered by the existing lockfile/environment blocker.
 Environment notes: GitHub connector can read/write ai/work, but this session has no local repository checkout or installed node dependencies. The earlier npm registry timeout remains the reason T-011 was skipped per Owner instruction.
+S005 | Step 2 | 2026-11-29 21:57 IST | RC-2-1 remains BLOCKED; skipped per Owner instruction. RC-3-1 was already FIXED. RC-5-1 raised and fixed in 8745e7d40a5fbc4f8aba1fad844ebe2ac86fac8e (S004 post-checkout commit added to its ledger).
+
+#### Review by S005 of S004 (2026-11-29 21:57 IST)
+Reviewed: S004 Work Log and every commit listed there, including c8ee8d66502cac1313e79fdd59d0e210a8bd78d4 after fixing the missing ledger entry.
+Verdict: APPROVED WITH COMMENTS
+Verified (check -> command -> result):
+  1. Commit scope -> fetched all 13 S004 commits -> bookkeeping commits modify only agent.md; application commits modify only the three T-002-allowed files src/data/demo.json, src/data/types.ts and src/data/data.test.ts. No out-of-scope application files changed.
+  2. Dataset validity -> fetched src/data/demo.json from ai/work and parsed/checked it -> 10/10 checks passed: valid JSON; DEMO-0001 patient; 3 hospitals; 6 doctors; 10 records; records span exactly 2 hospitals; 10 medicines; every entity has simulated=true; required medicine fields present; release types are immediate/extended.
+  3. Types and test intent -> fetched src/data/types.ts and src/data/data.test.ts -> DemoData and Medicine interfaces exist; the test asserts every item in each collection has simulated=true and checks expected counts.
+  4. Runtime verification -> attempted to re-run npx tsc --noEmit && npx vitest run -> NOT RUN: this session has no repository checkout/dependencies available. Do not infer a passing TypeScript compile or Vitest run. T-002 correctly remains PARTIAL because its Done-when criterion requires types to compile and the test to pass.
+  5. Log honesty and scope -> compared the Work Log to fetched commit metadata -> dataset values are explicitly simulated/illustrative, and S004 accurately disclosed that TypeScript/Vitest/build were not run. Found one omitted post-checkout bookkeeping commit; raised RC-5-1 and fixed it in 8745e7d40a5fbc4f8aba1fad844ebe2ac86fac8e.
+Comments raised: RC-5-1 (Low) and fixed in this session. RC-2-1 remains BLOCKED as an environment blocker, not a defect in S004.
+S005 | Slot 1 complete | 2026-11-29 21:57 IST | fixed 1 | disputed 0 | blocked 1 | raised 1 | verdict APPROVED WITH COMMENTS.
+
+S005 | Slot 2 | 2026-11-29 21:57 IST | No eligible READY task; no task started.
+Reason: The first READY task by priority is T-003 (P1), but it depends on T-002, which remains PARTIAL until TypeScript and Vitest can be run. The other READY cards also depend directly or indirectly on PARTIAL prerequisites: T-004/T-008/T-010 depend on T-003/T-007; T-005/T-006/T-007 depend on T-002; T-009 depends on T-001. T-001 is PARTIAL and T-011 is BLOCKED. Therefore there is no card whose dependencies are done. Kept all eight cards' READY labels unchanged; their dependency gates are not satisfied. Did not bypass the dependency rule or falsely mark T-002 DONE.
+Queue refill: not required; 8 cards remain READY (although 0 are currently eligible).
+No application files changed in S005.
+
+### S005 Work Log | no eligible task | 2026-11-29 21:56 to 21:57 IST
+Task: No eligible task could be started under Section 2, Step 5. Status: no task started.
+What I did: Checked in on ai/work; resolved RC-5-1 by recording S004's post-checkout ledger commit; reviewed S004 and verified the JSON dataset with 10/10 structural/invariant checks. Left RC-2-1 BLOCKED per Owner instruction; did not retry npm registry. Confirmed that all eight READY task cards have at least one PARTIAL/BLOCKED prerequisite, so none meets the dependency-done gate.
+Commits:
+  3f80f2b4ce03a21ba4320aba1ac73b2ff8be1151 [S005] check-in
+  8745e7d40a5fbc4f8aba1fad844ebe2ac86fac8e [S005][RC-5-1] fix: record S004 post-checkout commit
+How to verify:
+  1. Read S004 Work Log Commits subsection; it now includes c8ee8d66502cac1313e79fdd59d0e210a8bd78d4.
+  2. Read src/data/demo.json and confirm the structural checks listed in the review above.
+  3. Do not run downstream workflow cards until T-001/T-002 dependencies are completed or the Owner explicitly authorizes a dependency exception.
+Actual result:
+  Dataset checks: 10/10 passed using GitHub read-back and in-session JSON validation.
+  TypeScript/Vitest: NOT RUN (no local checkout/dependencies).
+  Task started: none.
+Not done / blockers: T-001 PARTIAL; T-002 PARTIAL; T-011 BLOCKED; RC-2-1 BLOCKED. All eight remaining READY cards are dependency-gated.
+Next session: First complete or explicitly waive the T-001/T-002 prerequisite verification; then take T-003 as the highest-priority eligible workflow task. Do not claim runtime tests pass without running them.
+S005 | check-out 2026-11-29 21:57 IST | no task started | open comments 1 | READY cards 8
 S004 | check-out 2026-11-29 18:10 IST | task T-002 PARTIAL | open comments 1 | READY cards 8
 
 ## 8. Closed history (one line per old session or closed comment)
