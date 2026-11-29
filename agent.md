@@ -514,6 +514,7 @@ Commits:
   246801629abda8f49699ce494c3af37962344f66 [S008][RC-8-1] fix: record S007 post-checkout commit
   cbec479079191543bba764710493ce13195e69ce [S008][RC-8-1] close ledger review comment
   2f4501603e92d97ed5a090b3fd48dd02a43b5b2a [S008] slot 1 complete: review S007
+  b44b7e30d32e0191442c68af576ff81a00a88d9a [S008] record no-task outcome and archive S005
 How to verify:
   1. Fetch all nine S007 commits and confirm each changes only agent.md.
   2. Fetch all six S005 and seven S006 commits and confirm each changes only agent.md.
