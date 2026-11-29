@@ -48,3 +48,22 @@ Hospital adoption and digitisation · patient identity and duplicate records · 
 ## Author
 
 [Add: author / team and your contribution.]
+
+
+## Run the prototype
+
+**Prerequisites:** Node.js 20 or later and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+The development server prints the local URL to open in your browser. To create a production build and run the test suite:
+
+```bash
+npm run build
+npm test
+```
+
+This is an early demonstration scaffold. Workflow screens are placeholders until their individual tasks are implemented. All displayed information is simulated; no real patient records or healthcare services are connected.
