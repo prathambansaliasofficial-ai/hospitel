@@ -98,7 +98,7 @@ Why it matters:
 Exact fix: numbered steps, or a short code snippet
 Verify: command and expected output
 Do not touch:
-Status log: OPEN -> (FIXED | DISPUTED | BLOCKED | WONTFIX) | S### | YYYY-MM-DD HH:MM IST | <SHA> | <evidence>
+Status log: BLOCKED | S003 | 2026-11-29 18:03 IST | 14dae40a9523ed186bc13e8f131f793aa8825f4d | npm install --package-lock-only timed out after 60 seconds in the temporary package manifest directory; no lockfile generated. Offline npm ci confirms the absence of a lockfile (EUSAGE). Network-enabled checkout required. -> (FIXED | DISPUTED | BLOCKED | WONTFIX) | S### | YYYY-MM-DD HH:MM IST | <SHA> | <evidence>
 ```
 
 **F3 review block (Section 7)**
