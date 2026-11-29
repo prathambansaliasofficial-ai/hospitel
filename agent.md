@@ -536,6 +536,7 @@ Commits:
   64ced5bd25eaa6918b3bbb10c35300e3822bd55f [S006] archive S003 and refresh session state
   3e55c997ad629f083f3677cc165ea2d53841648d [S006] record session ledger updates
   5a7ceb08a1b25498900b1676ee8ce6548fd7b19e [S006] check-out
+  98df63fb361fc114f192df9b2738492c3263a0bb [S006] finalize review status and ledger
 How to verify:
   1. Fetch all six S005 SHAs in this ledger; each should show only agent.md in changed files.
   2. Read the S005 Work Log Commits subsection; it contains all six S005 commits.
