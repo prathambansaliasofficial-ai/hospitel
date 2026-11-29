@@ -12,7 +12,7 @@
 | Last check-in | 2026-11-29 22:08 IST |
 | Last check-out | 2026-11-29 22:08 IST |
 | Work branch | `ai/work` (never commit to `main`) |
-| Open review comments | 1 |
+| Open review comments | 2 |
 | Last verdict | APPROVED WITH COMMENTS (S005 review; RC-2-1 remains blocked) |
 
 ## 1. Ground rules (read every session, they are short)
@@ -396,6 +396,15 @@ Verify: `npm ci && npm run build && npx vitest run`; expected: clean install, Vi
 Do not touch: application source, README, docs, or unrelated configuration.
 Status log: BLOCKED | S003 | 2026-11-29 18:04 IST | npm registry/package-lock unavailable; S004 skipped retry per Owner instruction; keep blocked until a network-enabled checkout can generate lockfile and run clean install/build/tests.
 
+
+### RC-7-1 | OPEN | Low | raised 2026-11-29 22:09 IST by S007, about S006
+File: agent.md (S006 Work Log, Commits subsection, lines 520-526 @ 98df63fb361fc114f192df9b2738492c3263a0bb)
+Problem: The S006 Work Log lists six commits but omits the final post-checkout commit 98df63fb361fc114f192df9b2738492c3263a0bb, titled "[S006] finalize review status and ledger". Fetched commit metadata confirms it changes only agent.md.
+Why it matters: The session ledger must enumerate every commit attributable to the session so a later reviewer can reproduce the audit trail.
+Exact fix: Add the exact SHA and commit message as a new line under the S006 Work Log "Commits:" list. Do not alter the historical checkout time or the commit itself.
+Verify: Fetch commit 98df63fb361fc114f192df9b2738492c3263a0bb and confirm its message; fetch agent.md and confirm that exact SHA/message appears under S006 Work Log Commits.
+Do not touch: application source, task cards, other session logs, or main.
+Status log: OPEN
 
 ## 7. Session Log
 
