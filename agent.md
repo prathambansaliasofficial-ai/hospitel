@@ -10,7 +10,7 @@
 |---|---|
 | Session counter | 6 (next session S007) |
 | Last check-in | 2026-11-29 22:05 IST |
-| Last check-out | 2026-11-29 21:58 IST |
+| Last check-out | 2026-11-29 22:07 IST |
 | Work branch | `ai/work` (never commit to `main`) |
 | Open review comments | 1 |
 | Last verdict | APPROVED WITH COMMENTS (S005 review; RC-2-1 remains blocked) |
@@ -399,8 +399,6 @@ Status log: BLOCKED | S003 | 2026-11-29 18:04 IST | npm registry/package-lock un
 
 ## 7. Session Log
 
-S003 | 2026-11-29 | T-011 BLOCKED | reviewed S002 (APPROVED WITH COMMENTS); npm registry/lockfile unavailable; raised RC-3-1, later fixed in S004 | commits 14dae40..0a9f98d
-
 S004 | check-in 2026-11-29 18:08 IST | agent: GPT-6 via GitHub connector | branch ai/work @ d72e437
 
 S004 | Step 2 | 2026-11-29 18:09 IST | RC-3-1 FIXED in 9383f20917a9160e58b09d3de36783c701642db3; RC-2-1 remains BLOCKED and is skipped per Owner instruction (no network-enabled lockfile generation available here).
@@ -542,6 +540,8 @@ S006 | check-out 2026-11-29 22:07 IST | no task started | open comments 1 | READ
 
 S001 | 2026-11-29 | T-001 PARTIAL | first scaffold; runtime verification unavailable | reviewed S002, APPROVED WITH COMMENTS | commits a0de4de..4b19557
 S002 | 2026-11-29 | T-011 BLOCKED | lockfile/npm registry unavailable; raised RC-2-1 | reviewed S003, APPROVED WITH COMMENTS | commits eb95925..d37df60
+S003 | 2026-11-29 | T-011 BLOCKED | reviewed S002 (APPROVED WITH COMMENTS); npm registry/lockfile unavailable; raised RC-3-1, later fixed in S004 | commits 14dae40..0a9f98d
+
 
 ## 9. Needs Owner (do not guess these)
 
