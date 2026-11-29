@@ -10,7 +10,7 @@
 |---|---|
 | Session counter | 9 (next session S010) |
 | Last check-in | 2026-11-29 22:36 IST |
-| Last check-out | 2026-11-29 22:18 IST |
+| Last check-out | 2026-11-29 22:37 IST |
 | Work branch | `ai/work` (never commit to `main`) |
 | Open review comments | 1 |
 | Last verdict | APPROVED WITH COMMENTS (S008 review; RC-9-1 fixed; RC-2-1 remains blocked) |
@@ -556,6 +556,7 @@ Commits:
   7c3a0be6e2f18581d4a47a0eef7acbc4f173bf0e [S009][RC-9-1] close ledger review comment
   7f9d20775ec770a27a89a0fe86cfc2781ff5d873 [S009] slot 1 complete: review S008 and archive S006
   2255a909f8579c5bb2cbbe880cfa185a78ada811 [S009] record no-task outcome and archive S006
+  b32941f781bbfb4230fd7b51d63cf5e119707589 [S009] record session ledger updates
 How to verify:
   1. Fetch all nine S008 SHAs in its Work Log plus fb50197261d154b39d4d85479dc384ec373f2fe5; each changes only agent.md, and the final SHA/message appears in S008's ledger.
   2. Parse src/data/demo.json; confirm patient DEMO-0001, hospitals 3, doctors 6, records 10, medicines 10, appointment_slots 6, suppliers 3, delivery_partners 2, and simulated=true on patient and all seven collections.
@@ -570,6 +571,7 @@ Not done / known gaps: T-001 PARTIAL; T-002 PARTIAL; T-011 BLOCKED; RC-2-1 BLOCK
 Reviewer: check S008's nine agent.md-only commits and the corrected S008 Work Log ledger first.
 Follow-up cards created: RC-9-1 (Low), fixed in S009. No new open comments.
 Environment notes: No local checkout or installed dependencies; no TypeScript/Vitest/build commands run. npm registry was not retried per Owner instruction.
+S009 | check-out 2026-11-29 22:37 IST | no task started | open comments 1 | READY cards 8
 Next session: Resume T-002 only when a checkout/dependency environment allows TypeScript/Vitest verification, or after the Owner explicitly waives that prerequisite. Then take T-003. Do not claim runtime tests pass without running them.
 
 ## 8. Closed history (one line per old session or closed comment)
