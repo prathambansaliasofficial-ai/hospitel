@@ -368,7 +368,7 @@ Verify: Fetch c8ee8d66502cac1313e79fdd59d0e210a8bd78d4 and confirm only agent.md
 Do not touch: application source, task cards, T-002 outcome, or other session logs.
 Status log: FIXED | S005 | 2026-11-29 21:57 IST | 8745e7d40a5fbc4f8aba1fad844ebe2ac86fac8e | fetched c8ee8d66502cac1313e79fdd59d0e210a8bd78d4; exact message and agent.md-only diff verified; SHA added to S004 ledger.
 
-### RC-6-1 | OPEN | Low | raised 2026-11-29 22:06 IST by S006 | about S005, no task
+### RC-6-1 | FIXED | Low | raised 2026-11-29 22:06 IST by S006 | about S005, no task
 File: agent.md (S005 Work Log, Commits subsection, lines 505-509 @ bf783b0d37a4dcd23857eefdf75922e9f64675b1)
 Problem: The S005 Work Log lists four commits but omits two later S005 bookkeeping commits:
 ```
@@ -525,6 +525,8 @@ Commits:
   ef155c1ddae1e6608dc5ac37a6d3e939342c8720 [S006][RC-6-1] review: S005 commit ledger omissions
   9df40b414630838da67a64175563471f65cda3c0 [S006][RC-6-1] fix: complete S005 commit ledger
   64ced5bd25eaa6918b3bbb10c35300e3822bd55f [S006] archive S003 and refresh session state
+  3e55c997ad629f083f3677cc165ea2d53841648d [S006] record session ledger updates
+  5a7ceb08a1b25498900b1676ee8ce6548fd7b19e [S006] check-out
 How to verify:
   1. Fetch all six S005 SHAs in this ledger; each should show only agent.md in changed files.
   2. Read the S005 Work Log Commits subsection; it contains all six S005 commits.
