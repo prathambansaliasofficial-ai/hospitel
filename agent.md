@@ -3,7 +3,7 @@
 > **This one file is everything an AI session needs. Do not look for other instructions.**
 > The Owner's only command is **`go`**. On `go`, run Section 2, Step 1 to Step 6, with no further context from the Owner.
 > **PARKED (Tier 3).** Do not run `go` here unless the Owner has promoted the project.
-> Parent directive: `PROJECT.md` in the private repo `program-hq`. Tier: 3: Park. Ship deadline: 27 Dec 2026.
+> Parent directive: `PROJECT.md` in the private repo `program-hq`. Tier: 3: Park. Ship deadline: 29 Dec 2026.
 
 ## STATE (update at check-in and check-out)
 
@@ -143,7 +143,7 @@ Environment notes (versions, commands that failed and why):
 
 **Domain safety.** Nothing here is medical advice. No real patient data may be used or stored. Medicine-substitution safety is an open challenge in the README; never resolve it by assertion.
 
-**Definition of done (27 Dec 2026).**
+**Definition of done (29 Dec 2026).**
 - DoD-1 While parked: README accurate and labelled as concept.
 - DoD-2 If promoted: a clickable prototype of one or two workflows with synthetic data only (scope to be proposed to the Owner first).
 
