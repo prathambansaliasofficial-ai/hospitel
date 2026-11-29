@@ -13,7 +13,7 @@
 | Last check-out | 2026-11-29 21:58 IST |
 | Work branch | `ai/work` (never commit to `main`) |
 | Open review comments | 1 |
-| Last verdict | APPROVED WITH COMMENTS (S004 review; RC-2-1 remains blocked) |
+| Last verdict | APPROVED WITH COMMENTS (S005 review; RC-2-1 remains blocked) |
 
 ## 1. Ground rules (read every session, they are short)
 
@@ -382,7 +382,7 @@ Exact fix:
 2. Keep the session outcome unchanged.
 Verify: Fetch both SHAs; confirm each changes only agent.md. Read back the S005 Commits subsection and confirm all six S005 commits are listed.
 Do not touch: application source, task cards, S005's no-task result, or any other session's log.
-Status log: FIXED | S006 | 2026-11-29 22:06 IST | pending commit SHA | both omitted commits fetched; exact messages and agent.md-only diffs confirmed; both SHAs added to S005 ledger.
+Status log: FIXED | S006 | 2026-11-29 22:06 IST | 9df40b414630838da67a64175563471f65cda3c0 | both omitted commits fetched; exact messages and agent.md-only diffs confirmed; both SHAs added to S005 ledger.
 
 ### RC-2-1 | BLOCKED | High | raised 2026-11-29 17:36 IST by S002 | about S001, task T-001
 File: package.json (root dependency manifest, lines 1-31 @ 96fca709ef1181420222fc2bb386b5de96f4b69c)
@@ -399,47 +399,10 @@ Status log: BLOCKED | S003 | 2026-11-29 18:04 IST | npm registry/package-lock un
 
 ## 7. Session Log
 
-S006 | check-in 2026-11-29 22:05 IST | agent: GPT-6 via GitHub connector | branch ai/work @ bd628bc
+S003 | 2026-11-29 | T-011 BLOCKED | reviewed S002 (APPROVED WITH COMMENTS); npm registry/lockfile unavailable; raised RC-3-1, later fixed in S004 | commits 14dae40..0a9f98d
 
-S003 | check-in 2026-11-29 18:02 IST | agent: GPT-6 via GitHub connector | branch ai/work @ d37df60
-Step 2: RC-2-1 attempted; BLOCKED. Re-ran lockfile generation in a temporary directory with the exact package manifest; it timed out after 60 seconds. Offline npm ci returned EUSAGE because the lockfile is absent. No lockfile was created; no source changes made.
-#### Review by S003 of S002 (2026-11-29 18:04 IST)
-Reviewed: task T-011, commits eb95925d650d1ee73b65278af9c0e24863c30a33, 1adcbd24044eeee2843a176acda6e1745de2e979, 47b72633f2e395a7f7139700e854ddf7ced77475
-Verdict: APPROVED WITH COMMENTS
-Verified (check -> command -> result):
-  1. Scope -> inspected diffs for all three listed commits -> all changes are confined to agent.md; no application source, README, or lockfile was changed.
-  2. Lockfile blocker -> fetched package-lock.json from ai/work -> GitHub 404; no lockfile exists at the branch head.
-  3. Clean install requirement -> `npm ci --ignore-scripts --offline` in a temporary directory with the exact package manifest -> failed with EUSAGE: npm ci requires package-lock.json or npm-shrinkwrap.json. This confirms T-011 cannot pass without a generated lockfile.
-  4. Reattempted generation -> `npm install --package-lock-only --ignore-scripts --no-audit --no-fund` in the temporary manifest directory -> timed out after 60 seconds; no lockfile generated. Build and Vitest were NOT RUN because no repository checkout or installed dependencies were available.
-  5. Log audit -> fetched S002 commits 428e3e3600102f324d44b6396ecafb70c18c4182, 405f97fdcecbb2c2152044073ff4eb33052e360e, d37df6021de11e0e66b1ea9e5eca03fec627a125 -> all are agent.md bookkeeping commits omitted from S002's commit list; raised RC-3-1.
-Comments raised: RC-3-1. RC-2-1 remains BLOCKED (not fixed).
+S004 | check-in 2026-11-29 18:08 IST | agent: GPT-6 via GitHub connector | branch ai/work @ d72e437
 
-S003 | Slot 1 complete | 2026-11-29 18:04 IST | fixed 0 | disputed 0 | blocked 1 | raised 1 | verdict APPROVED WITH COMMENTS.
-
-### S003 Work Log | task T-011 | 2026-11-29 18:02 to 18:04 IST
-Task: Complete T-001 lockfile and runtime verification. Status after: BLOCKED.
-What I did: Checked in on `ai/work`, read the previous S002 session entry, and attempted the open high-priority review comment. The package registry remained unreachable: `npm install --package-lock-only` timed out after 60 seconds, and offline `npm ci` confirmed that a lockfile is required. I did not hand-author a lockfile. I reviewed S002's listed commits and found that three additional agent.md bookkeeping commits were omitted from its commit ledger, so I raised RC-3-1. No eligible READY task could be taken because T-002 and the remaining workflow tasks depend on T-001, which is still PARTIAL.
-Files changed:
-  | agent.md | check-in, RC-2-1 BLOCKED status, S002 review, RC-3-1, S003 work log and check-out | preserve auditable session state |
-Commits:
-  14dae40a9523ed186bc13e8f131f793aa8825f4d [S003] check-in
-  3a12295f96b45d98fb430d7e1f0bf7a53bc1bf2b [S003][RC-2-1] block: npm registry unavailable
-  0a9f98d30d0a408b896dbb943e7f545967aa9994 [S003] slot 1 complete and check out
-How to verify:
-  1. Fetch `package-lock.json` from `ai/work`; expected current result is GitHub 404.
-  2. In a network-enabled checkout run `npm install --package-lock-only`, then `npm ci && npm run build && npx vitest run`.
-  3. Fetch the three SHAs named in RC-3-1 and confirm they modify only `agent.md`.
-Actual result (pasted):
-  `npm install --package-lock-only --ignore-scripts --no-audit --no-fund`: timed out after 60 seconds; no lockfile produced.
-  `npm ci --ignore-scripts --offline`: EUSAGE — npm ci requires an existing package-lock.json or npm-shrinkwrap.json.
-  `npm run build`: NOT RUN; no repository checkout or installed dependencies.
-  `npx vitest run`: NOT RUN; no repository checkout or installed dependencies.
-  No application files changed. No package-lock.json created.
-Decisions and assumptions: Did not fabricate package-lock metadata. Kept T-011 BLOCKED. No task was eligible because all READY tasks depend directly or indirectly on T-001; T-001 remains PARTIAL.
-Not done / known gaps: T-001 acceptance remains unverified; RC-2-1 is BLOCKED. RC-3-1 is OPEN. The six workflow screens remain placeholders.
-Reviewer: next session should resolve RC-3-1, retry RC-2-1 only when npm registry access is available, then resume T-002.
-Follow-up cards created: RC-3-1.
-Environment notes: Node v22.16.0; npm 10.9.2. Container network/registry request timed out. GitHub connector remains usable for repository metadata and edits.
 S004 | Step 2 | 2026-11-29 18:09 IST | RC-3-1 FIXED in 9383f20917a9160e58b09d3de36783c701642db3; RC-2-1 remains BLOCKED and is skipped per Owner instruction (no network-enabled lockfile generation available here).
 
 #### Review by S004 of S003 (2026-11-29 18:09 IST)
@@ -454,8 +417,6 @@ Verified (check -> command -> result):
 Comments raised: none. RC-2-1 remains BLOCKED.
 
 S004 | Slot 1 complete | 2026-11-29 18:09 IST | fixed 1 | disputed 0 | blocked 1 | raised 0 | verdict APPROVED WITH COMMENTS.
-
-S003 | check-out 2026-11-29 18:04 IST | task T-011 BLOCKED | open comments 1 | READY cards 9
 
 ### S004 Work Log | task T-002 | 2026-11-29 18:08 to 18:10 IST
 Task: Create the simulated data set. Status after: PARTIAL.
@@ -538,6 +499,44 @@ Actual result:
 Not done / blockers: T-001 PARTIAL; T-002 PARTIAL; T-011 BLOCKED; RC-2-1 BLOCKED. All eight remaining READY cards are dependency-gated.
 Next session: First complete or explicitly waive the T-001/T-002 prerequisite verification; then take T-003 as the highest-priority eligible workflow task. Do not claim runtime tests pass without running them.
 S005 | check-out 2026-11-29 21:58 IST | no task started | open comments 1 | READY cards 8
+
+S006 | check-in 2026-11-29 22:05 IST | agent: GPT-6 via GitHub connector | branch ai/work @ bd628bc
+Step 2: RC-2-1 remains BLOCKED; skipped per Owner instruction. RC-6-1 raised and fixed in 9df40b414630838da67a64175563471f65cda3c0.
+#### Review by S006 of S005 (2026-11-29 22:06 IST)
+Reviewed: S005 Work Log and its listed commits; fetched all six S005 commits after discovering the ledger omissions.
+Verdict: APPROVED WITH COMMENTS
+Verified (check -> command -> result):
+  1. Commit scope -> fetched all six S005 commits -> every commit changes only agent.md; no application source was modified in S005.
+  2. Commit ledger -> fetched d4d79443be9350bfbb4e8b7323a04b208a7ada52 and bd628bc545c15755f9de354732d9374743650e3a -> both are agent.md-only bookkeeping commits; RC-6-1 fixed by adding both exact SHAs/messages to S005 ledger.
+  3. Data invariants -> fetched and parsed src/data/demo.json -> valid JSON; patient DEMO-0001; 3 hospitals; 6 doctors; 10 records across exactly 2 hospitals; 10 medicines; all seven entity collections carry simulated=true.
+  4. Dependency gate -> inspected T-001/T-002/T-003 through T-010 cards -> T-001 and T-002 remain PARTIAL; every READY task depends directly or indirectly on one of them. No task satisfies the dependency-done rule.
+  5. Environment -> checked root branch contents and package-lock.json -> package-lock.json is absent; no .github/workflows directory exists to run existing CI. TypeScript/Vitest remain NOT RUN; no claim of runtime success.
+Comments raised: RC-6-1 (Low), fixed in this session. RC-2-1 remains BLOCKED; no retry attempted.
+S006 | Slot 1 complete | 2026-11-29 22:06 IST | fixed 1 | disputed 0 | blocked 1 | raised 1 | verdict APPROVED WITH COMMENTS.
+
+S006 | Slot 2 | 2026-11-29 22:06 IST | No eligible READY task; no task started.
+Reason: T-003 is the highest-priority READY card but depends on T-002, which is PARTIAL. T-005/T-006/T-007 also depend on T-002; T-009 depends on T-001; T-004/T-008/T-010 depend on unfinished workflow prerequisites. No dependency exception was explicitly granted. T-011 and RC-2-1 remain BLOCKED. Per Section 2 Step 5, no card can be started without completed dependencies.
+Queue refill: not required; 8 READY cards remain, but 0 are eligible.
+No application files changed in S006.
+
+### S006 Work Log | no eligible task | 2026-11-29 22:05 to 22:06 IST
+Task: No eligible task could be started under Section 2, Step 5. Status: no task started.
+What I did: Checked in; reviewed S005; found and fixed its two omitted bookkeeping commits in RC-6-1; verified the simulated dataset and the dependency gates. Left RC-2-1 BLOCKED per Owner instruction. No npm registry retry and no dependency bypass.
+Commits:
+  a920841f4d21ffd0686cb9a55def6b614e4c32e1 [S006] check-in
+  ef155c1ddae1e6608dc5ac37a6d3e939342c8720 [S006][RC-6-1] review: S005 commit ledger omissions
+  9df40b414630838da67a64175563471f65cda3c0 [S006][RC-6-1] fix: complete S005 commit ledger
+How to verify:
+  1. Fetch all six S005 SHAs in this ledger; each should show only agent.md in changed files.
+  2. Read the S005 Work Log Commits subsection; it contains all six S005 commits.
+  3. Parse src/data/demo.json and verify the counts and simulated flags listed in the review above.
+Actual result:
+  Commit scope and dataset invariants: passed as described above.
+  TypeScript/Vitest: NOT RUN (no local checkout/dependencies).
+  Task started: none; zero READY cards have completed prerequisites.
+Not done / blockers: T-001 PARTIAL; T-002 PARTIAL; T-011 BLOCKED; RC-2-1 BLOCKED. Eight READY cards remain dependency-gated.
+Next session: Resume T-002 only when a checkout/dependency environment allows its required TypeScript/Vitest verification, or after the Owner explicitly waives that prerequisite. Then take T-003.
+S006 | check-out 2026-11-29 22:07 IST | no task started | open comments 1 | READY cards 8
 
 ## 8. Closed history (one line per old session or closed comment)
 
