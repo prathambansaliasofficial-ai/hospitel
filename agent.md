@@ -12,8 +12,8 @@
 | Last check-in | 2026-11-29 17:33 IST |
 | Last check-out | pending |
 | Work branch | `ai/work` (never commit to `main`) |
-| Open review comments | 0 |
-| Last verdict | PARTIAL (T-001 scaffold committed; runtime verification unavailable) |
+| Open review comments | 1 |
+| Last verdict | APPROVED WITH COMMENTS (T-001 code review; lockfile/runtime verification outstanding) |
 
 ## 1. Ground rules (read every session, they are short)
 
@@ -187,7 +187,7 @@ Done when: the app builds, the test passes, the banner shows on every route.
 Verify: `npm ci && npm run build && npx vitest run`; paste the last 15 lines of each.
 Out of scope: any workflow logic, any data.
 
-### T-011 | IN PROGRESS | P1 | size S | deps: none | started S002 2026-11-29 17:34 IST
+### T-011 | BLOCKED | P1 | size S | deps: none | blocked S002 2026-11-29 17:36 IST (package registry/network unavailable; lockfile not generated)
 **Complete T-001 lockfile and runtime verification**
 Goal: Make the scaffold reproducible and establish that the T-001 acceptance checks pass (serves DoD-1 and DoD-6).
 Context (read only these): `package.json`, `vite.config.ts`, `tsconfig.json`, `src/App.tsx`, `src/App.test.tsx`, `src/components/SimBanner.tsx`.
@@ -342,9 +342,50 @@ Out of scope: fixing findings.
 
 ## 6. Open Review Comments
 
-_None yet. New cards are added here in format F4 by Step 3._
+### RC-2-1 | OPEN | High | raised 2026-11-29 17:36 IST by S002 | about S001, task T-001
+File: package.json (root dependency manifest, lines 1-31 @ 96fca709ef1181420222fc2bb386b5de96f4b69c)
+Problem: The branch has no `package-lock.json`. A direct fetch of `package-lock.json` from `ai/work` returned GitHub 404. The package manifest pins direct dependency versions, but does not lock the complete dependency tree. A clean `npm ci` therefore cannot run.
+Why it matters: Reproducible installation is required for the README's setup and for the T-001 acceptance verification; without a lockfile, CI and judges may resolve a different transitive dependency tree.
+Exact fix:
+1. In a network-enabled checkout of `ai/work`, run `npm install --package-lock-only` using the current `package.json`.
+2. Commit the generated `package-lock.json` on `ai/work`; do not hand-author or guess lockfile integrity hashes.
+3. Run `npm ci && npm run build && npx vitest run` and record actual output.
+Verify: `npm ci && npm run build && npx vitest run`; expected: clean install, Vite production build succeeds, and the banner/navigation test passes.
+Do not touch: application source, README, docs, or unrelated configuration.
+Status log: OPEN
+
 
 ## 7. Session Log
+
+### S002 Work Log | task T-011 | 2026-11-29 17:33 to 17:36 IST
+Task: Complete T-001 lockfile and runtime verification. Status after: BLOCKED.
+Owner note: "the idea right now is for hackathon, but it is a legitimate project" — audience clarified as hackathon; this is a genuine project. This does not change the simulated-data-only prototype scope or safety boundaries.
+What I did: Checked in on `ai/work` and read the prior S001 entry. Reviewed all T-001 implementation commits and their diffs against the task card. Confirmed the shared safety banner is mounted in the common application shell, six hash routes are listed, and the home page links to them. Found that the dependency lockfile is absent and raised RC-2-1. Began T-011, but could not generate a lockfile or run the acceptance suite because the environment could not resolve GitHub/npm network hosts; the task is blocked pending a network-enabled environment.
+Files changed:
+  | agent.md | S002 check-in, review record, RC-2-1, T-011 status and session log | preserve session continuity |
+Commits:
+  eb95925d650d1ee73b65278af9c0e24863c30a33 [S002] check-in
+  1adcbd24044eeee2843a176acda6e1745de2e979 [S002][T-011] start lockfile verification
+  <current checkout commit SHA will be appended by the final check-out commit>
+How to verify:
+  1. Compare `main...ai/work` and confirm only T-001 scaffold files, README and agent log are changed.
+  2. Fetch `src/App.tsx` and confirm `SimBanner` is rendered in the common shell and the six workflow paths are present.
+  3. Fetch `src/App.test.tsx` and confirm the banner is asserted on home and Medical Records.
+  4. In a network-enabled checkout, run `npm install --package-lock-only && npm ci && npm run build && npx vitest run`.
+Actual result (pasted):
+  GitHub compare main...ai/work: status ahead; 25 commits ahead, 0 behind; changed files are .gitignore, README.md, agent.md, index.html, package.json, postcss.config.js, src/App.test.tsx, src/App.tsx, src/components/SimBanner.tsx, src/index.css, src/main.tsx, src/test-setup.ts, tailwind.config.js, tsconfig.json, vite.config.ts.
+  Source inspection: SimBanner is rendered before the header in src/App.tsx; six paths are defined (/records, /consent, /appointments, /adherence, /generics, /delivery); test asserts banner on home and /records.
+  Local clone attempt: fatal: unable to access 'https://github.com/prathambansaliasofficial-ai/hospitel.git/': Could not resolve host: github.com
+  `npm install --package-lock-only`: NOT COMPLETED; command timed out after 30 seconds, no lockfile was produced.
+  `npm ci --ignore-scripts --offline` in a temporary directory containing the current package.json: failed with npm usage output because package-lock.json is absent.
+  `npm run build` and `npx --no-install vitest run`: NOT RUN against a repository checkout; no dependencies/source checkout available.
+  npm cache listing: empty.
+Decisions and assumptions: Treated "hackathon" as the presentation audience while retaining Hospitel's legitimate long-term project intent. Did not create a hand-written lockfile or claim tests passed. T-011 is BLOCKED rather than DONE.
+Not done / known gaps: T-001 remains PARTIAL until a lockfile is committed and npm ci/build/tests pass. Six workflows remain placeholders. RC-2-1 is open.
+Reviewer: inspect package-lock generation and the actual clean-install/build/test output first.
+Follow-up cards created: none beyond RC-2-1.
+Environment notes: Node v22.16.0 and npm 10.9.2 present. GitHub DNS resolution failed. npm cache is empty. No npm dependencies are installed.
+S002 | check-out 2026-11-29 17:36 IST | task T-011 BLOCKED | open comments 1 | READY cards 9
 
 S001 | check-in 2026-11-29 17:27 IST | agent: GPT-6 via GitHub connector | branch ai/work @ 5cbed23
 Step 2: none (first session; no open review comments).
