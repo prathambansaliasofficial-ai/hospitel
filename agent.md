@@ -522,6 +522,7 @@ Commits:
   3903fb51cf5b82fd0330064e9978eb0cf55046b7 [S007] record no-task outcome and archive S004
   8731136cd18968f6f49ecc1d7e5f9a1c88457faa [S007] record session ledger updates
   1cf08c84edcfae44483503745f977fc0fae1a831 [S007] check-out
+  577adb85752319eafb69d6748c864a36bc05e8ec [S007] finalize review status and ledger
 How to verify:
   1. Fetch the six S005 commits listed in S005 Work Log and confirm each changes only agent.md.
   2. Fetch the seven S006 commits listed in S006 Work Log and confirm each changes only agent.md.
