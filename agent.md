@@ -409,6 +409,9 @@ Environment notes: Node v22.16.0 and npm 10.9.0 are installed globally. Git clon
 S001 | check-out 2026-11-29 17:35 IST | task T-001 PARTIAL | open comments 0 | READY cards 10
 
 S002 | check-in 2026-11-29 17:33 IST | agent: GPT-6 via GitHub connector | branch ai/work @ d83d44c9
+Owner note: The project is for a hackathon, but it is a legitimate project (not merely a throwaway demo). This clarifies the audience; it does not relax the simulated-data, safety, or no-real-integration constraints.
+
+S002 | check-in 2026-11-29 17:33 IST | agent: GPT-6 via GitHub connector | branch ai/work @ d83d44c9
 
 ## 8. Closed history (one line per old session or closed comment)
 
