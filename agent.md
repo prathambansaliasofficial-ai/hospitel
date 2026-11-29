@@ -332,6 +332,9 @@ _None yet. New cards are added here in format F4 by Step 3._
 ## 7. Session Log
 
 S001 | check-in 2026-11-29 17:27 IST | agent: GPT-6 via GitHub connector | branch ai/work @ 5cbed23
+Step 2: none (first session; no open review comments).
+Step 3: N/A (first session).
+S001 | Slot 1 complete | 2026-11-29 17:28 IST | fixed 0 | disputed 0 | blocked 0 | raised 0 | verdict N/A (first session; no prior work to review).
 
 ## 8. Closed history (one line per old session or closed comment)
 
