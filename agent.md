@@ -564,6 +564,7 @@ Commits:
   1b6386e0b0e21bb189d4c7c158b1d1878e444606 [S004][T-002] compact fictional data fixture
   88b5f5e990921df4d5bdcd06cbb8393508887ee6 [S004][T-002] define compact sample data types
   dca31fdd5d279c8e7a9e95c68adf7d59b7830a77 [S004][T-002] assert simulated data invariants
+  297a6a9f0ff98d14f58ea598463e416af2735d7e [S004] record T-002 result and check out
 How to verify:
   1. Read src/data/demo.json; parse JSON and validate collection counts and simulated flags.
   2. Run npx tsc --noEmit && npx vitest run in a dependency-installed checkout.
