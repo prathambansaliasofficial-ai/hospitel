@@ -12,7 +12,7 @@
 | Last check-in | 2026-11-29 22:16 IST |
 | Last check-out | 2026-11-29 22:10 IST |
 | Work branch | `ai/work` (never commit to `main`) |
-| Open review comments | 1 |
+| Open review comments | 2 |
 | Last verdict | APPROVED WITH COMMENTS (S006 review; RC-7-1 fixed; RC-2-1 remains blocked) |
 
 ## 1. Ground rules (read every session, they are short)
@@ -366,6 +366,17 @@ Exact fix:
 Verify: Fetch both SHAs; confirm each changes only agent.md. Read back the S005 Commits subsection and confirm all six S005 commits are listed.
 Do not touch: application source, task cards, S005's no-task result, or any other session's log.
 Status log: FIXED | S006 | 2026-11-29 22:06 IST | 9df40b414630838da67a64175563471f65cda3c0 | both omitted commits fetched; exact messages and agent.md-only diffs confirmed; both SHAs added to S005 ledger.
+
+### RC-8-1 | OPEN | Low | raised 2026-11-29 22:17 IST by S008, about S007
+File: agent.md (S007 Work Log, Commits subsection, lines 502-513 @ 577adb85752319eafb69d6748c864a36bc05e8ec)
+Problem: The S007 Work Log lists eight commits but omits the final post-checkout commit 577adb85752319eafb69d6748c864a36bc05e8ec, titled "[S007] finalize review status and ledger". Fetched commit metadata confirms it changes only agent.md.
+Why it matters: The session ledger must include every session commit, including post-checkout bookkeeping, so the next reviewer can reconstruct the full audit trail.
+Exact fix:
+1. Add the exact SHA and exact commit message under the S007 Work Log "Commits:" list, after 1cf08c84edcfae44483503745f977fc0fae1a831.
+2. Do not alter the historical checkout time or the commit itself.
+Verify: Fetch 577adb85752319eafb69d6748c864a36bc05e8ec and confirm its exact message and agent.md-only diff; fetch agent.md and confirm the SHA/message appears in the S007 Work Log Commits list.
+Do not touch: application source, task cards, other session logs, or main.
+Status log: OPEN
 
 ### RC-2-1 | BLOCKED | High | raised 2026-11-29 17:36 IST by S002 | about S001, task T-001
 File: package.json (root dependency manifest, lines 1-31 @ 96fca709ef1181420222fc2bb386b5de96f4b69c)
