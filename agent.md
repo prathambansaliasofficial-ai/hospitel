@@ -8,8 +8,8 @@
 
 | Field | Value |
 |---|---|
-| Session counter | 0 (the next session is S001) |
-| Last check-in | none |
+| Session counter | 1 (next session S002) |
+| Last check-in | 2026-11-29 17:27 IST |
 | Last check-out | none |
 | Work branch | `ai/work` (never commit to `main`) |
 | Open review comments | 0 |
@@ -331,7 +331,7 @@ _None yet. New cards are added here in format F4 by Step 3._
 
 ## 7. Session Log
 
-_Empty. Entries are appended by Steps 1 to 6 (newest at the bottom)._
+S001 | check-in 2026-11-29 17:27 IST | agent: GPT-6 via GitHub connector | branch ai/work @ 5cbed23
 
 ## 8. Closed history (one line per old session or closed comment)
 
