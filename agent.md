@@ -359,6 +359,15 @@ Verify: Fetch the three SHAs from GitHub and confirm each modifies only agent.md
 Do not touch: application source, task cards, RC-2-1 status, or any other session's log.
 Status log: FIXED | S004 | 2026-11-29 18:09 IST | 9383f20917a9160e58b09d3de36783c701642db3 | fetched all three omitted commits; each diff modifies only agent.md; S002 ledger now lists all six commits in chronological sequence and uses exact messages.
 
+### RC-5-1 | FIXED | Low | raised 2026-11-29 21:56 IST by S005 | about S004, task T-002
+File: agent.md (S004 Work Log, Commits subsection, lines 555-566 @ 297a6a9f0ff98d14f58ea598463e416af2735d7e)
+Problem: The S004 Work Log omitted commit c8ee8d66502cac1313e79fdd59d0e210a8bd78d4 ([S004] mark RC-3-1 fixed), which was made after the recorded check-out and changed only agent.md.
+Why it matters: The session ledger should include post-check-out bookkeeping commits so the next reviewer can reconstruct all S004 changes.
+Exact fix: Add the missing SHA and exact commit message to the S004 Commits subsection, marked as a post-check-out ledger correction. Do not alter application files or task outcome.
+Verify: Fetch c8ee8d66502cac1313e79fdd59d0e210a8bd78d4 and confirm only agent.md changed; read back the S004 Commits subsection and confirm the SHA appears.
+Do not touch: application source, task cards, T-002 outcome, or other session logs.
+Status log: FIXED | S005 | 2026-11-29 21:57 IST | pending commit SHA | fetched c8ee8d66502cac1313e79fdd59d0e210a8bd78d4; exact message and agent.md-only diff verified; SHA added to S004 ledger.
+
 ### RC-2-1 | BLOCKED | High | raised 2026-11-29 17:36 IST by S002 | about S001, task T-001
 File: package.json (root dependency manifest, lines 1-31 @ 96fca709ef1181420222fc2bb386b5de96f4b69c)
 Problem: The branch has no `package-lock.json`. A direct fetch of `package-lock.json` from `ai/work` returned GitHub 404. The package manifest pins direct dependency versions, but does not lock the complete dependency tree. A clean `npm ci` therefore cannot run.
@@ -369,7 +378,7 @@ Exact fix:
 3. Run `npm ci && npm run build && npx vitest run` and record actual output.
 Verify: `npm ci && npm run build && npx vitest run`; expected: clean install, Vite production build succeeds, and the banner/navigation test passes.
 Do not touch: application source, README, docs, or unrelated configuration.
-Status log: OPEN
+Status log: BLOCKED | S003 | 2026-11-29 18:04 IST | npm registry/package-lock unavailable; S004 skipped retry per Owner instruction; keep blocked until a network-enabled checkout can generate lockfile and run clean install/build/tests.
 
 
 ## 7. Session Log
