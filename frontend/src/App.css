@@ -1,0 +1,62 @@
+/* App.css - Hospitel */
+.app-shell {
+  min-height: 100vh;
+  background: hsl(var(--background));
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.65rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color .18s ease, color .18s ease, transform .18s ease;
+  position: relative;
+}
+.sidebar-link:hover {
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+}
+.sidebar-link.active {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  font-weight: 600;
+}
+.sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  left: -0.5rem;
+  top: 10%;
+  bottom: 10%;
+  width: 3px;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+}
+
+.sidebar-collapsed .sidebar-label,
+.sidebar-collapsed .sidebar-badge,
+.sidebar-collapsed .sidebar-group-label { display: none; }
+.sidebar-collapsed .sidebar-link { justify-content: center; padding: 0.7rem; }
+
+.card-elev {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: box-shadow .22s ease, transform .22s ease;
+}
+.card-elev:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+.dark .card-elev { box-shadow: none; }
+
+.fade-in { animation: fade-in .32s ease; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.ring-chart {
+  transform: rotate(-90deg);
+}

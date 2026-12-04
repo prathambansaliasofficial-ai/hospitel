@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Hospitel light: warm sand background + calm medical teal */
+        --background: 40 25% 97%;             /* #FAF8F5 */
+        --foreground: 215 25% 15%;            /* slate-900ish */
+        --card: 0 0% 100%;                    /* pure white cards */
+        --card-foreground: 215 25% 15%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 215 25% 15%;
+        --primary: 184 80% 26%;               /* #0D7479 teal */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 40 20% 93%;              /* #F3F1EC warm sand */
+        --secondary-foreground: 215 25% 20%;
+        --muted: 40 20% 93%;
+        --muted-foreground: 215 10% 42%;
+        --accent: 184 50% 94%;                /* #E8F5F5 teal-tinted */
+        --accent-foreground: 184 80% 20%;
+        --destructive: 0 72% 50%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 40 15% 87%;                 /* #E5E1D8 */
+        --input: 40 15% 87%;
+        --ring: 184 80% 32%;
+        --chart-1: 184 80% 30%;
+        --chart-2: 142 60% 42%;
+        --chart-3: 32 90% 50%;
+        --chart-4: 0 72% 55%;
+        --chart-5: 220 70% 50%;
+        --radius: 0.75rem;
+    }
+    .dark {
+        --background: 198 30% 7%;             /* #0D1418 deep midnight */
+        --foreground: 210 20% 95%;
+        --card: 198 25% 11%;                  /* #151F24 */
+        --card-foreground: 210 20% 95%;
+        --popover: 198 25% 11%;
+        --popover-foreground: 210 20% 95%;
+        --primary: 172 65% 48%;               /* teal glow */
+        --primary-foreground: 198 30% 7%;
+        --secondary: 198 18% 16%;             /* #1B282F */
+        --secondary-foreground: 210 20% 95%;
+        --muted: 198 18% 16%;
+        --muted-foreground: 210 10% 65%;
+        --accent: 184 40% 18%;
+        --accent-foreground: 172 65% 70%;
+        --destructive: 0 62% 42%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 198 15% 20%;                /* #273842 */
+        --input: 198 15% 20%;
+        --ring: 172 65% 48%;
+        --chart-1: 172 65% 50%;
+        --chart-2: 142 55% 55%;
+        --chart-3: 32 85% 60%;
+        --chart-4: 0 72% 60%;
+        --chart-5: 220 70% 60%;
+    }
+    * {
+  border-color: hsl(var(--border));
+}
+    body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+    button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+  --tw-ring-color: hsl(var(--primary));
+  --tw-ring-offset-width: 2px;
+  --tw-ring-offset-color: hsl(var(--background));
+}
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+}
+
+code, .font-mono {
+    font-family: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.4); }
+
+/* Smooth micro-interactions */
+.transition-smooth { transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+
+/* Status helpers */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border-width: 1px;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500; transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+/* Grain / subtle noise */
+.sand-grain {
+    background-image: radial-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+[data-debug-wrapper="true"] { display: contents !important; }
